@@ -18,8 +18,11 @@ disable submission until refreshed. If the widget cannot load, the form offers
 a refresh or email contact path. The signup button stays disabled without a
 verified token.
 
-This adds a bot check; email ownership confirmation and Gmail-alias deduplication
-are separate changes. Existing registrations are not modified.
+After the bot check, new addresses receive an email-verification link and remain
+in `workshop_signup_confirmations`. Only a submitted, unexpired confirmation adds
+them to the active mailing list and triggers the workshop acknowledgement.
+See `workshop-mailing.md` for the mailing-list and unsubscribe rules. Existing
+registrations are not modified. Gmail-alias deduplication remains separate.
 
 Run `node --test tests/workshop-signup-latency.test.cjs` for server rejection,
 normal signup, token handling, retries and frontend checks.

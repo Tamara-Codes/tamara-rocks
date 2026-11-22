@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test:bookings": "node --test --test-isolation=none tests/workshop-bookings.test.cjs tests/workshop-booking-routes.test.cjs",
-    "test:signup": "node --test --test-isolation=none tests/workshop-signup-latency.test.cjs tests/workshop-unsubscribe.test.cjs tests/workshop-feedback.test.cjs",
+    "test:signup": "node --test --test-isolation=none tests/workshop-signup-latency.test.cjs tests/workshop-unsubscribe.test.cjs tests/workshop-feedback.test.cjs tests/workshop-confirmation.test.cjs",
     "dev": "node --env-file-if-exists=.env.bookings.local scripts/local-preview.cjs",
     "migrate:bookings": "node --env-file-if-exists=.env.bookings.local scripts/migrate-bookings.cjs"
   }

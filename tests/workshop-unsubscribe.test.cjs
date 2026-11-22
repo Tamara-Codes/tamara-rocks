@@ -20,6 +20,7 @@ function fixture(options = {}) {
       if (name === '@neondatabase/serverless') return { neon() { return async (strings, ...values) => {
         queries.push({ query: strings.join('?'), values });
         if (options.databaseError) throw new Error('Database failed');
+        if (strings.join('').includes('DELETE FROM workshop_signup_confirmations')) return [];
         const rows = exists ? [{ email }] : [];
         exists = false;
         return rows;
@@ -101,8 +102,9 @@ test('confirming deletes only the signed email and notifies Tamara', async () =>
   const response = await f.request(token, 'POST');
   assert.equal(response.code, 200);
   assert.match(response.html, /You’re unsubscribed/);
-  assert.equal(f.queries.length, 1);
-  assert.match(f.queries[0].query, /^DELETE FROM workshop_signups WHERE email = \? RETURNING email$/);
+  assert.equal(f.queries.length, 2);
+  assert.match(f.queries[0].query, /^DELETE FROM workshop_signup_confirmations WHERE email = \?$/);
+  assert.match(f.queries[1].query, /^DELETE FROM workshop_signups WHERE email = \? RETURNING email$/);
   assert.equal(f.queries[0].values[0], email);
   assert.equal(f.sent.length, 1);
   assert.equal(f.sent[0].message.to[0], 'codewithtamara@gmail.com');
@@ -140,7 +142,7 @@ test('a notification failure does not undo deletion or show an unsubscribe error
   const response = await f.request(token, 'POST');
   assert.equal(response.code, 200);
   assert.match(response.html, /You’re unsubscribed/);
-  assert.equal(f.queries.length, 1);
+  assert.equal(f.queries.length, 2);
 });
 
 test('missing database configuration blocks deletion and asks the visitor to retry', async () => {

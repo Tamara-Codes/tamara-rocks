@@ -1,9 +1,8 @@
 const { neon } = require('@neondatabase/serverless');
 const { Resend } = require('resend');
 const { waitUntil } = require('@vercel/functions');
-const { createHash } = require('crypto');
-const { renderEmail } = require('./_email');
-const { unsubscribeUrl } = require('./_unsubscribe');
+const { createHash, randomBytes } = require('crypto');
+const { hashToken, verificationEmail } = require('./_workshop-confirmation');
 
 function isValidEmail(email) {
   if (email.length > 254 || /\s/.test(email)) return false;
@@ -34,7 +33,7 @@ function rateLimitKey(scope, value) {
 
 // The rate-limit table is created by migration, never in the signup request.
 // RETURNING links each step so blocked requests cannot insert a signup.
-async function saveSignup(sql, email, ip) {
+async function savePendingSignup(sql, email, ip, tokenHash) {
   const rows = await sql`
     WITH ip_limit AS (
       INSERT INTO workshop_signup_rate_limits (key, window_started_at, attempts)
@@ -63,27 +62,28 @@ async function saveSignup(sql, email, ip) {
           ELSE workshop_signup_rate_limits.attempts + 1
         END
       RETURNING attempts
-    ), signup AS (
-      INSERT INTO workshop_signups (email)
-      SELECT ${email} FROM email_limit WHERE attempts <= 3
-      ON CONFLICT (email) DO NOTHING
+    ), pending AS (
+      INSERT INTO workshop_signup_confirmations (email, token_hash, expires_at)
+      SELECT ${email}, ${tokenHash}, NOW() + INTERVAL '24 hours'
+      FROM email_limit WHERE attempts <= 3
+        AND NOT EXISTS (SELECT 1 FROM workshop_signups WHERE email = ${email})
+        AND NOT EXISTS (SELECT 1 FROM workshop_email_suppressions WHERE email = ${email})
+      ON CONFLICT (email) DO UPDATE SET
+        token_hash = EXCLUDED.token_hash,
+        issued_at = NOW(),
+        expires_at = EXCLUDED.expires_at,
+        confirmed_at = NULL,
+        welcome_sent_at = NULL
+      WHERE workshop_signup_confirmations.issued_at < NOW() - INTERVAL '5 minutes'
       RETURNING email
     )
     SELECT
       (SELECT attempts <= 5 FROM ip_limit) AS ip_allowed,
       COALESCE((SELECT attempts <= 3 FROM email_limit), FALSE) AS email_allowed,
-      EXISTS(SELECT 1 FROM signup) AS inserted
+      EXISTS(SELECT 1 FROM pending) AS inserted,
+      EXISTS(SELECT 1 FROM workshop_signups WHERE email = ${email}) AS already_registered
   `;
   return rows[0];
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
 
 async function verifyTurnstile(token, ip) {
@@ -137,47 +137,42 @@ module.exports = async function workshopSignup(req, res) {
 
   try {
     const sql = neon(process.env.DATABASE_URL);
-    const signup = await saveSignup(sql, email, getClientIp(req));
+    const confirmationToken = randomBytes(32).toString('hex');
+    const tokenHash = hashToken(confirmationToken);
+    const signup = await savePendingSignup(sql, email, getClientIp(req), tokenHash);
     if (!signup.ip_allowed || !signup.email_allowed) {
       return res.status(429).json({ error: 'Please wait a little before trying again.' });
     }
 
-    if (!signup.inserted) {
+    if (signup.already_registered) {
       return res.status(200).json({ ok: true, alreadyRegistered: true });
+    }
+    if (!signup.inserted) {
+      return res.status(200).json({ ok: true, confirmationRequired: true });
     }
 
     // Keep email delivery alive after responding, without delaying the saved signup.
     waitUntil((async () => {
       try {
         const resend = new Resend(process.env.RESEND_API_KEY);
+        const message = verificationEmail(email, confirmationToken, process.env);
         const { error } = await resend.emails.send({
           from: process.env.RESEND_FROM_EMAIL,
           to: [email],
           replyTo: 'tamara@nosastra.co',
-          subject: "Your spot is saved — AI Demystified workshop",
-          html: renderEmail({
-            title: 'Your workshop spot is saved',
-            eyebrow: '✦ Free live AI workshop',
-            heading: 'Thanks for joining!',
-            intro: 'Your spot is saved for AI Demystified — a free, practical 45-minute live workshop on context windows, RAG, hallucinations and prompting.',
-            panelLabel: 'Save the date',
-            panelText: 'Thursday, 26 November 2026 at 18:00 CET (Central European Time).',
-            panelNote: 'I’ll send you another email with the joining link before the workshop. Looking forward to seeing you there!',
-            footer: 'You received this because you signed up for the AI workshop at tamara.rocks.',
-            unsubscribeUrl: unsubscribeUrl(email, process.env),
-          }),
-        });
+          ...message,
+        }, { idempotencyKey: `workshop-verify-${tokenHash}` });
 
         if (error) throw new Error(error.message || 'Resend could not send the confirmation email.');
       } catch (error) {
-        // The signup remains saved even if the email provider fails.
-        console.error('Workshop acknowledgement email failed:', error);
+        // The address stays pending and can request another link after five minutes.
+        console.error('Workshop verification email failed.');
       }
     })());
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, confirmationRequired: true });
   } catch (error) {
-    console.error('Workshop signup failed:', error);
+    console.error('Workshop signup failed.');
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });
   }
 };

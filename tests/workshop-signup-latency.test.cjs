@@ -30,13 +30,14 @@ function fixture(options = {}) {
       if (name === 'crypto') return require('node:crypto');
       if (name === './_email') return require('../api/_email');
       if (name === './_unsubscribe') return require('../api/_unsubscribe');
+      if (name === './_workshop-confirmation') return require('../api/_workshop-confirmation');
       if (name === '@vercel/functions') return { waitUntil(promise) { pending.push(promise); } };
       if (name === '@neondatabase/serverless') return { neon() {
         return async (strings, ...values) => {
           queries.push({ query: strings.join('?'), values });
           if (options.databaseError) throw new Error('Database unavailable');
-          saved = !options.existing && !options.ipBlocked && !options.emailBlocked;
-          return [{ ip_allowed: !options.ipBlocked, email_allowed: !options.emailBlocked, inserted: saved }];
+          saved = !options.existing && !options.ipBlocked && !options.emailBlocked && !options.pending && !options.suppressed;
+          return [{ ip_allowed: !options.ipBlocked, email_allowed: !options.emailBlocked, inserted: saved, already_registered: !!options.existing }];
         };
       } };
       if (name === 'resend') return { Resend: class {
@@ -68,11 +69,16 @@ test('responds after one database call while email delivery is still pending', {
     const res = await f.request();
     assert.equal(res.code, 200);
     assert.equal(res.body.ok, true);
+    assert.equal(res.body.confirmationRequired, true);
     assert.equal(f.queries.length, 1);
     assert.doesNotMatch(f.queries[0].query, /CREATE TABLE|DELETE FROM/);
     assert.equal(f.pending.length, 1, 'Vercel must keep the email task alive');
     assert.equal(f.sent.length, 1);
-    assert.match(f.sent[0].html, /26 November 2026/);
+    assert.match(f.sent[0].subject, /^Confirm your email/);
+    assert.match(f.sent[0].html, /workshop-confirm\?token=[a-f0-9]{64}/);
+    assert.doesNotMatch(f.sent[0].html, /Your spot is saved|meet\.google\.com/);
+    assert.match(f.queries[0].query, /INSERT INTO workshop_signup_confirmations/);
+    assert.doesNotMatch(f.queries[0].query, /INSERT INTO workshop_signups\s*\(/);
     assert.match(f.sent[0].html, /unsubscribe\?token=/);
   } finally {
     finishDelivery({ error: null });
@@ -101,6 +107,16 @@ test('existing signup succeeds without sending another email', async () => {
   assert.equal(res.code, 200);
   assert.equal(res.body.alreadyRegistered, true);
   assert.equal(f.pending.length, 0);
+});
+
+test('pending cooldowns and suppressed mailboxes do not trigger another verification email', async () => {
+  for (const options of [{ pending: true }, { suppressed: true }]) {
+    const f = fixture(options);
+    const res = await f.request();
+    assert.equal(res.body.confirmationRequired, true);
+    assert.equal(f.pending.length, 0);
+    assert.equal(f.sent.length, 0);
+  }
 });
 
 test('either exceeded rate limit prevents success and email delivery', async () => {

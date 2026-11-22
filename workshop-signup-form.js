@@ -73,11 +73,16 @@
                         return body;
                     });
                 })
-                .then(function () {
+                .then(function (body) {
                     btn.removeAttribute('aria-busy');
                     form.style.display = 'none';
-                    if (success) success.classList.add('show');
-                    trackWorkshopEvent('workshop_signup_success');
+                    if (success) {
+                        success.textContent = body.alreadyRegistered
+                            ? 'You’re already registered. I’ll email reminders and the joining link before the workshop.'
+                            : 'Check your inbox for “Confirm your email”. Open its link, then press “Confirm my email” to finish signing up. You won’t receive workshop emails until you confirm. To request another link, reload this page after five minutes.';
+                        success.classList.add('show');
+                    }
+                    trackWorkshopEvent(body.alreadyRegistered ? 'workshop_signup_success' : 'workshop_verification_requested');
                 })
                 .catch(function (error) {
                     submitting = false;

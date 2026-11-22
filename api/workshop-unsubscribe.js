@@ -42,6 +42,9 @@ module.exports = async function workshopUnsubscribe(req, res) {
   let removed;
   try {
     const sql = neon(process.env.DATABASE_URL);
+    // Cancel the token first. A separate following statement sees any signup
+    // committed by a confirmation that was already holding this pending row.
+    await sql`DELETE FROM workshop_signup_confirmations WHERE email = ${email}`;
     removed = await sql`DELETE FROM workshop_signups WHERE email = ${email} RETURNING email`;
   } catch {
     console.error('Workshop unsubscribe database operation failed.');

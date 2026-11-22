@@ -35,6 +35,12 @@
         "fra1"
       ],
       "maxDuration": 120
+    },
+    "api/workshop-confirm.js": {
+      "regions": [
+        "fra1"
+      ],
+      "maxDuration": 60
     }
   },
   "rewrites": [
