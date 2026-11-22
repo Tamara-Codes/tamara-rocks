@@ -518,6 +518,9 @@ nav {
 
 .course-form { display: grid; gap: 0.65rem; max-width: none; }
 
+.workshop-verification-status { margin: 0; font-size: 0.875rem; color: var(--text-mid); }
+.workshop-verification-status:empty { display: none; }
+
 .course-form input[type="email"] {
     padding: 0.9rem 1rem;
     background: #fff;

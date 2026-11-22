@@ -7,14 +7,24 @@ const { test } = require('node:test');
 const source = fs.readFileSync(path.join(__dirname, '../api/workshop-signup.js'), 'utf8');
 
 function fixture(options = {}) {
-  const queries = [], pending = [], sent = [], errors = [];
+  const queries = [], pending = [], sent = [], errors = [], verifications = [];
   let saved = false;
   const context = {
     module: { exports: {} },
     process: { env: {
       DATABASE_URL: 'test-database', RESEND_API_KEY: 'test-key',
       RESEND_FROM_EMAIL: 'workshops@example.com',
+      TURNSTILE_SECRET_KEY: options.missingSecret ? '' : 'test-turnstile-secret',
     } },
+    URLSearchParams, AbortSignal,
+    fetch: async (url, init) => {
+      verifications.push({ url, init });
+      assert.equal(queries.length, 0, 'bot check must finish before any database call');
+      assert.equal(sent.length, 0, 'bot check must finish before sending email');
+      if (options.verificationError) throw new Error('Verification unavailable');
+      return { ok: options.verificationHttpOk !== false, json: async () =>
+        options.verification || { success: true, hostname: 'www.tamara.rocks', action: 'workshop_signup' } };
+    },
     console: { error(...args) { errors.push(args); } },
     require(name) {
       if (name === 'crypto') return require('node:crypto');
@@ -40,12 +50,12 @@ function fixture(options = {}) {
     },
   };
   vm.runInNewContext(source, context);
-  return { queries, pending, sent, errors, async request(email = 'jane@example.com') {
+  return { queries, pending, sent, errors, verifications, async request(email = 'jane@example.com', body = {}) {
     const res = {
       setHeader() {}, status(code) { this.code = code; return this; },
       json(body) { this.body = body; return this; },
     };
-    await context.module.exports({ method: 'POST', headers: { 'x-forwarded-for': '192.0.2.1' }, body: { email } }, res);
+    await context.module.exports({ method: 'POST', headers: { 'x-forwarded-for': '192.0.2.1' }, body: { email, turnstileToken: 'valid-test-token', ...body } }, res);
     return res;
   } };
 }
@@ -109,10 +119,12 @@ test('invalid addresses are rejected before any database call', async () => {
 });
 
 function formFixture() {
-  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const script = html.match(/<script>\s*\/\/ ── Course waitlists[\s\S]*?<\/script>/)[0]
-    .replace(/^<script>|<\/script>$/g, '');
+  const script = fs.readFileSync(path.join(__dirname, '../workshop-signup-form.js'), 'utf8');
   const events = {}, attrs = {}, alerts = [];
+  const status = { textContent: 'Checking your browser…' };
+  const slot = { dataset: { sitekey: 'test-site-key' }, clientWidth: 350 };
+  const requests = [];
+  let widgetOptions, resets = 0;
   const button = {
     textContent: 'Save my spot', disabled: false,
     setAttribute(name, value) { attrs[name] = value; },
@@ -123,20 +135,32 @@ function formFixture() {
     action: '/api/workshop-signup', style: {},
     elements: { email: { value: 'jane@example.com', addEventListener() {} }, _honey: { value: '' } },
     parentElement: { querySelector() { return success; } },
-    querySelector() { return button; }, addEventListener(name, handler) { events[name] = handler; },
+    querySelector(selector) {
+      return selector === '.course-cta' ? button : selector === '.turnstile-slot' ? slot : status;
+    }, addEventListener(name, handler) { events[name] = handler; },
   };
   let respond;
   const request = new Promise(resolve => { respond = resolve; });
+  const window = { turnstile: {
+    render(element, options) { assert.equal(element, slot); widgetOptions = options; return 'widget-1'; },
+    reset(id) { assert.equal(id, 'widget-1'); resets++; },
+  } };
   vm.runInNewContext(script, {
     document: { querySelectorAll() { return [form]; } },
-    window: {}, fetch() { return request; }, trackWorkshopEvent() {},
+    window, fetch(url, init) { requests.push({ url, init }); return request; }, trackWorkshopEvent() {},
     alert(message) { alerts.push(message); },
   });
-  return { button, success, form, attrs, alerts, respond, submit() { events.submit({ preventDefault() {} }); } };
+  window.onWorkshopTurnstileLoad();
+  return { button, success, form, attrs, alerts, status, requests, respond, widgetOptions,
+    get resets() { return resets; },
+    verify() { widgetOptions.callback('browser-test-token'); },
+    scriptError() { window.onWorkshopTurnstileError(); },
+    submit() { events.submit({ preventDefault() {} }); } };
 }
 
 test('form immediately shows saving and waits for server success before thanking the visitor', async () => {
   const f = formFixture();
+  f.verify();
   f.submit();
   assert.equal(f.button.disabled, true);
   assert.equal(f.button.textContent, 'Saving your spot…');
@@ -151,12 +175,96 @@ test('form immediately shows saving and waits for server success before thanking
 
 test('failed signup restores the button and keeps the form available to retry', async () => {
   const f = formFixture();
+  f.verify();
   f.submit();
   f.respond({ ok: false, json: async () => ({ error: 'Please try again.' }) });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(f.success.shown, false);
-  assert.equal(f.button.disabled, false);
+  assert.equal(f.button.disabled, true, 'a failed request needs a fresh token');
+  assert.equal(f.resets, 1);
   assert.equal(f.button.textContent, 'Save my spot');
   assert.equal(f.attrs['aria-busy'], undefined);
   assert.equal(f.alerts[0], 'Please try again.');
+  f.verify();
+  assert.equal(f.button.disabled, false);
+});
+
+test('missing, malformed and oversized bot tokens never reach the database or email', async () => {
+  for (const token of [undefined, '', {}, 42, 'x'.repeat(2049)]) {
+    const f = fixture();
+    assert.equal((await f.request('jane@example.com', { turnstileToken: token })).code, 400);
+    assert.equal(f.verifications.length, 0);
+    assert.equal(f.queries.length, 0);
+    assert.equal(f.sent.length, 0);
+  }
+});
+
+test('missing bot-check configuration refuses signup instead of silently disabling protection', async () => {
+  const f = fixture({ missingSecret: true });
+  assert.equal((await f.request()).code, 503);
+  assert.equal(f.queries.length, 0);
+  assert.equal(f.sent.length, 0);
+});
+
+test('failed, expired, replayed, wrong-host and wrong-action tokens cannot save signups', async () => {
+  for (const options of [
+    { verification: { success: false, 'error-codes': ['timeout-or-duplicate'] } },
+    { verification: { success: true, hostname: 'attacker.example', action: 'workshop_signup' } },
+    { verification: { success: true, hostname: 'www.tamara.rocks', action: 'contact' } },
+    { verification: { success: true } },
+    { verificationHttpOk: false },
+    { verificationError: true },
+  ]) {
+    const f = fixture(options);
+    assert.equal((await f.request()).code, 400);
+    assert.equal(f.queries.length, 0);
+    assert.equal(f.sent.length, 0);
+  }
+});
+
+test('valid site token is verified with Cloudflare and client IP before normal signup', async () => {
+  const f = fixture();
+  assert.equal((await f.request()).code, 200);
+  const { url, init } = f.verifications[0];
+  assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+  assert.equal(init.method, 'POST');
+  assert.equal(init.body.get('secret'), 'test-turnstile-secret');
+  assert.equal(init.body.get('response'), 'valid-test-token');
+  assert.equal(init.body.get('remoteip'), '192.0.2.1');
+  assert.ok(init.signal);
+  await Promise.all(f.pending);
+});
+
+test('form cannot submit until verified and sends the token once', () => {
+  const f = formFixture();
+  assert.equal(f.button.disabled, true);
+  f.submit();
+  assert.equal(f.requests.length, 0);
+  f.verify();
+  assert.equal(f.button.disabled, false);
+  assert.equal(f.widgetOptions.action, 'workshop_signup');
+  f.submit();
+  f.submit();
+  assert.equal(f.requests.length, 1);
+  assert.equal(JSON.parse(f.requests[0].init.body).turnstileToken, 'browser-test-token');
+});
+
+test('expired tokens disable submission while the widget refreshes', () => {
+  const f = formFixture();
+  f.verify();
+  f.widgetOptions['expired-callback']();
+  f.submit();
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.button.disabled, true);
+  f.verify();
+  assert.equal(f.button.disabled, false);
+});
+
+test('widget and script failures show a recovery path and keep submission disabled', () => {
+  for (const fail of [f => f.widgetOptions['error-callback'](), f => f.scriptError()]) {
+    const f = formFixture();
+    fail(f);
+    assert.equal(f.button.disabled, true);
+    assert.match(f.status.textContent, /refresh.*tamara@nosastra.co/);
+  }
 });

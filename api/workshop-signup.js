@@ -86,6 +86,26 @@ function escapeHtml(value) {
     .replace(/'/g, '&#039;');
 }
 
+async function verifyTurnstile(token, ip) {
+  const body = new URLSearchParams({
+    secret: process.env.TURNSTILE_SECRET_KEY,
+    response: token,
+  });
+  if (ip && ip !== 'unknown') body.set('remoteip', ip);
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', body, signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result.success === true &&
+      ['tamara.rocks', 'www.tamara.rocks'].includes(result.hostname) &&
+      result.action === 'workshop_signup';
+  } catch {
+    return false;
+  }
+}
+
 module.exports = async function workshopSignup(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -104,6 +124,15 @@ module.exports = async function workshopSignup(req, res) {
 
   if (!process.env.DATABASE_URL || !process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
     return res.status(500).json({ error: 'Workshop signup is not configured yet.' });
+  }
+
+  if (!process.env.TURNSTILE_SECRET_KEY) {
+    return res.status(503).json({ error: 'Signup verification is temporarily unavailable. Please try again shortly.' });
+  }
+  const token = req.body?.turnstileToken;
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048 ||
+      !(await verifyTurnstile(token, getClientIp(req)))) {
+    return res.status(400).json({ error: 'Bot check failed. Please try the verification again.' });
   }
 
   try {
