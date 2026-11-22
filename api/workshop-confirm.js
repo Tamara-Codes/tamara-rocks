@@ -31,7 +31,9 @@ module.exports = async function workshopConfirm(req, res) {
   if (req.method === 'GET') {
     return page(res, 200, 'Confirm your email', 'Press the button below to finish your signup. I’ll then email your workshop confirmation, followed by reminders and the joining link.', token);
   }
-  if (req.headers?.origin && !['https://www.tamara.rocks', 'https://tamara.rocks'].includes(req.headers.origin)) {
+  // With Referrer-Policy: no-referrer, browsers can send Origin: null for
+  // ordinary form POSTs. The unguessable email token authorizes the request.
+  if (req.headers?.origin && !['null', 'https://www.tamara.rocks', 'https://tamara.rocks'].includes(req.headers.origin)) {
     return page(res, 403, 'Please use your email link', 'Open the link in your verification email and confirm on this website.');
   }
   if (!process.env.DATABASE_URL || !process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {

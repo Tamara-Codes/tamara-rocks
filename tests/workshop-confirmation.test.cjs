@@ -79,6 +79,12 @@ test('repeat confirmation clicks do not send another workshop email', async () =
   assert.equal(f.sent.length, 1);
 });
 
+test('privacy-preserving browser form posts with Origin null can confirm', async () => {
+  const f = fixture();
+  assert.equal((await f.request('POST', token, 'null')).code, 200);
+  assert.equal(f.sent.length, 1);
+});
+
 test('unknown, expired, suppressed or unsubscribed tokens never receive workshop mail', async () => {
   for (const options of [{ invalid: true }, { expired: true }, { suppressed: true }, { unsubscribed: true }]) {
     const f = fixture(options);
