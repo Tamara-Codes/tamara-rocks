@@ -15,4 +15,3 @@ X: https://x.com/codewithtamara
 ## Also building
 
 - Nos Astra (https://nosastra.co): a one-person software studio — Welcome Book, Maštograd, StackLight.
-- An AI-fundamentals course for non-technical people, explaining how LLMs actually work with zero jargon, then how to build simple useful things with them.

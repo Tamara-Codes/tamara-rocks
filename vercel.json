@@ -1,60 +1,8 @@
 {
-  "functions": {
-    "api/workshop-feedback.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 30
-    },
-    "api/workshop-signup.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 60
-    },
-    "api/workshop-bookings.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 60
-    },
-    "api/workshop-booking-admin.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 60
-    },
-    "api/workshop-booking-cancel.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 60
-    },
-    "api/workshop-booking-jobs.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 120
-    },
-    "api/workshop-confirm.js": {
-      "regions": [
-        "fra1"
-      ],
-      "maxDuration": 60
-    }
-  },
   "rewrites": [
     {
-      "source": "/workshops",
-      "destination": "/workshops.html"
-    },
-    {
-      "source": "/workshop-feedback",
-      "destination": "/workshop-feedback.html"
-    },
-    {
-      "source": "/unsubscribe",
-      "destination": "/api/workshop-unsubscribe"
+      "source": "/api/workshop:rest(.*)",
+      "destination": "/api/retired"
     },
     {
       "source": "/work",
@@ -76,48 +24,27 @@
       ],
       "destination": "https://www.tamara.rocks/$1",
       "permanent": true
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/workshop-booking-jobs",
-      "schedule": "*/10 * * * *"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/workshop-admin.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
     },
     {
-      "source": "/workshop-reservation.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
+      "source": "/workshop:rest(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/confirmed.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-demystified:rest(.*)",
+      "destination": "/",
+      "permanent": true
     }
-  ]
+  ],
+  "crons": []
 }

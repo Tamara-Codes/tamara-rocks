@@ -5,7 +5,7 @@
 })(function () {
     const pages = [
         ['home', 'Home', '/'], ['work', 'Work', '/projects.html'],
-        ['workshops', 'Workshops', '/workshops'], ['about', 'About', '/blogs/blog.html'],
+        ['about', 'About', '/blogs/blog.html'],
         ['cv', 'CV', '/cv.html'],
     ];
 
@@ -25,7 +25,7 @@
         <div class="site-footer-main">
             <div class="site-footer-brand">
                 <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
-                <p>AI engineering, software development and practical AI workshops.</p>
+                <p>AI engineering and software development.</p>
                 <a class="site-footer-email" href="mailto:tamara@nosastra.co">tamara@nosastra.co</a>
             </div>
             <section class="site-footer-column" aria-labelledby="footer-explore">

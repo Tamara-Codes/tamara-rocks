@@ -3,14 +3,10 @@
   "dependencies": {
     "@neon/config": "^1.7.2",
     "@neon/env": "^1.4.3",
-    "@neondatabase/serverless": "^1.1.0",
-    "@vercel/functions": "3.11.0",
-    "resend": "^6.28.1"
+    "@neondatabase/serverless": "^1.1.0"
   },
   "scripts": {
-    "test:bookings": "node --test --test-isolation=none tests/workshop-bookings.test.cjs tests/workshop-booking-routes.test.cjs",
-    "test:signup": "node --test --test-isolation=none tests/workshop-signup-latency.test.cjs tests/workshop-unsubscribe.test.cjs tests/workshop-feedback.test.cjs tests/workshop-confirmation.test.cjs",
-    "dev": "node --env-file-if-exists=.env.bookings.local scripts/local-preview.cjs",
-    "migrate:bookings": "node --env-file-if-exists=.env.bookings.local scripts/migrate-bookings.cjs"
+    "test": "node --test tests/visitor-count.test.cjs",
+    "dev": "node scripts/local-preview.cjs"
   }
 }
