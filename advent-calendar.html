@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advent Calendar | Tamara Martinović</title><meta name="description" content="Advent Calendar: a Christmas marketing campaign for webshops, with a new branded door and offer every day from 1 to 24 December.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav{display:flex;justify-content:space-between;padding:1.5rem 6rem}.nav a{color:var(--text);text-decoration:none;font-weight:600}.nav a:last-child{color:var(--text-mid);font-size:.88rem}.wrap{max-width:1000px;margin:auto;padding:2rem 3rem 6rem}.hero{background:var(--card-02);border-radius:28px;padding:4.5rem 3rem;display:grid;grid-template-columns:1fr 230px;gap:2rem;align-items:center}.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep)}h1,h2{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.04em}h1{font-size:clamp(3rem,8vw,6rem);line-height:.92;margin:.8rem 0 1rem}h2{font-size:1.7rem;margin:0 0 .75rem}.hero p,.block p,.block li{color:var(--text-mid);line-height:1.7}.hero-cta{display:inline-flex;align-items:center;gap:.45rem;margin-top:.65rem;padding:.72rem 1rem;border-radius:999px;background:var(--pink-deep);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(151,65,94,.18);transition:transform .2s ease,box-shadow .2s ease}.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(151,65,94,.26)}.phone{max-width:210px;max-height:360px;margin:auto;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}.block{padding:2rem;background:#fff;border-radius:20px}.block.wide{grid-column:1/-1;background:var(--card-01)}.label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mint-deep);margin:0 0 .65rem}.flow{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.flow span{background:rgba(255,255,255,.75);padding:.5rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600}.pills{display:flex;flex-wrap:wrap;gap:.5rem}.pills span{background:rgba(255,255,255,.7);border-radius:999px;padding:.4rem .75rem;font-size:.78rem}@media(max-width:700px){.nav{padding:1.25rem}.wrap{padding:1rem 1rem 4rem}.hero{padding:2.5rem 1.5rem;grid-template-columns:1fr}.phone{max-height:280px}.grid{grid-template-columns:1fr}.block.wide{grid-column:auto}}
+    .hero.advent{background:var(--card-08);grid-template-columns:1fr 340px}.hero.advent .eyebrow{color:#b3202d}.hero.advent .hero-cta{background:#b3202d;box-shadow:0 5px 14px rgba(179,32,45,.22)}.hero.advent .hero-cta:hover{box-shadow:0 8px 18px rgba(179,32,45,.3)}.shot{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 18px 40px rgba(142,22,33,.22)}.block.wide.tint{background:var(--card-08)}.hero-cta.alt{background:#fff;color:#b3202d;box-shadow:0 2px 10px rgba(26,23,20,.08)}@media(max-width:700px){.hero.advent{grid-template-columns:1fr}}
+    </style>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <link rel="stylesheet" href="/site-shell.css">
+    <script defer src="/shared-nav.js"></script>
+    <script defer src="/visitor-counter.js"></script>
+</head>
+<body><nav class="site-header" aria-label="Main navigation">
+    <a href="/" class="nav-name">Tamara Martinović, PhD</a>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/projects.html" class="nav-link active" aria-current="page">Work</a>
+        <a href="/blogs/blog.html" class="nav-link">About</a>
+        <a href="/cv.html" class="nav-link">CV</a>
+    </div>
+    <div class="nav-right" aria-hidden="true"></div>
+</nav><main class="wrap"><header class="hero advent"><div><p class="eyebrow">Christmas marketing campaign</p><h1 class="site-title">Advent <em>Calendar</em></h1><p>A Christmas marketing campaign for webshops. A branded online advent calendar gives customers a reason to come back every day from 1 to 24 December.</p><a class="hero-cta" href="https://demo.nosastra.co/vosak-i-miris/kalendar?dan=6" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&nearr;</span></a></div><img class="shot" src="images/advent-calendar.jpg" alt="Online advent calendar with 24 gift doors" width="900" height="595"></header><section class="grid"><article class="block"><p class="label">The idea</p><h2>Christmas is when people buy.</h2><p>Most shops run one big sale and hope for the best. An advent calendar turns December into 24 small reasons to visit: a discount, a gift with an order, free delivery, a tip or a quiz. It works on people a shop already has: followers, newsletter subscribers and regular customers.</p></article><article class="block"><p class="label">The campaign</p><h2>A new door every day.</h2><p>The calendar lives on the shop&rsquo;s own website, in the shop&rsquo;s colours and logo. One more door opens each day, the rest stay locked, and a countdown shows when the next one arrives. Each offer is valid on its day only.</p></article><article class="block wide tint"><p class="label">How it works</p><div class="flow"><span>Customer opens the calendar</span><span>Opens today&rsquo;s door</span><span>Gets the code or the gift</span><span>Code applies in the cart</span><span>Shop sees what worked</span></div></article><article class="block"><p class="label">Who it&rsquo;s for</p><h2>Small shops with an audience.</h2><p>No ad budget needed. It helps shops with followers and loyal customers bring those people back in the season they buy the most. Every calendar is planned around that shop&rsquo;s own offers.</p></article><article class="block"><p class="label">What I built</p><ul><li>24 doors: offers, gifts, free delivery, tips and quizzes</li><li>Doors released by the server, so a phone clock cannot open them early</li><li>One line of code to add it to any shop website</li><li>Optional newsletter sign-up with a consent box</li><li>A results report: doors opened, codes copied, new subscribers</li><li>Optional reels and stories to announce each stage</li></ul></article><article class="block wide"><p class="label">Privacy by design</p><p>Visitors need no account. Only anonymous counts per door per day are stored, and data stays on servers in the EU.</p></article><article class="block wide"><p class="label">Technical foundation</p><div class="pills"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Neon (EU)</span><span>Vercel</span><span>Embeddable script</span></div></article></section></main><footer class="site-footer" id="site-footer" aria-label="Site footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
+                <p>AI engineering and software development.</p>
+                <a class="site-footer-email" href="mailto:tamara@nosastra.co">tamara@nosastra.co</a>
+            </div>
+            <section class="site-footer-column" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explore</h2>
+                <ul><li><a href="/">Home</a></li><li><a href="/projects.html">Work</a></li><li><a href="/blogs/blog.html">About</a></li><li><a href="/cv.html">CV</a></li></ul>
+            </section>
+            <section class="site-footer-column" aria-labelledby="footer-connect">
+                <h2 id="footer-connect">Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
+                    <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://nosastra.co" target="_blank" rel="noopener">Nos Astra</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="site-footer-bottom">
+            <p>© 2025 Tamara Martinović</p>
+            <div class="site-footer-meta"><span>Based in Croatia</span><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

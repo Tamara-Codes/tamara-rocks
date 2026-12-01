@@ -42,7 +42,7 @@
     <style>
         /* ── Hero ── */
         .hero {
-            padding: clamp(2.5rem, 7vw, 8.2rem) clamp(1.25rem, 4.5vw, 6rem) clamp(3.5rem, 9vw, 10rem);
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4.5vw, 6rem) clamp(2.5rem, 4vw, 4rem);
             display: grid;
             grid-template-columns: minmax(0, 840px) clamp(230px, 25vw, 360px);
             justify-content: start;
@@ -150,6 +150,38 @@
         .hero-route-tertiary { background: rgba(255,255,255,.58); border-color: rgba(26,23,20,.14); }
         .hero-route-tertiary:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 8px 18px rgba(26,23,20,.08); }
 
+        .trust-section { padding: 0 0 4.5rem; position: relative; z-index: 1; }
+        .trust-label { text-align: center; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 1.4rem; padding-inline: 1rem; }
+        .trust-marquee { overflow: hidden; border-block: 1px solid rgba(26,23,20,.08); padding-block: 1.1rem;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .trust-track { display: flex; width: max-content; animation: trust-scroll 38s linear infinite; }
+        .trust-marquee:hover .trust-track, .trust-marquee:focus-within .trust-track { animation-play-state: paused; }
+        .trust-list { display: flex; align-items: center; justify-content: space-around; gap: 2.75rem; padding-right: 2.75rem; min-width: 100vw; box-sizing: border-box; list-style: none; margin: 0; }
+        .trust-item { display: flex; align-items: center; gap: .7rem; white-space: nowrap; color: var(--text-mid); opacity: .85; transition: opacity .2s, color .2s; }
+        .trust-item, .trust-item:hover { text-decoration: none; }
+        .trust-item:hover { opacity: 1; color: var(--text); }
+        .trust-item img { height: 26px; width: auto; display: block; }
+        .trust-item small { display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); font-weight: 600; margin-top: .15rem; }
+        .trust-logo-multiply { mix-blend-mode: multiply; }
+        .trust-mark { font-size: 1.15rem; line-height: 1.1; color: var(--text); }
+        .tm-ehi { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -.02em; }
+        .tm-concept { font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: .02em; }
+        .tm-concept b { color: var(--peach-deep); font-weight: 600; }
+        .tm-kerri { font-family: 'Fraunces', serif; font-weight: 300; letter-spacing: .22em; text-transform: uppercase; font-size: 1.25rem; }
+        .tm-forge { font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: -.01em; }
+        .tm-forge b { font-weight: 600; color: var(--lavender-deep); }
+        .tm-gust { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; }
+        .tm-hosnjak { font-family: 'Nunito', sans-serif; font-weight: 500; letter-spacing: .01em; }
+        .tm-hosnjak b { color: var(--teal-deep); font-weight: 600; }
+        @keyframes trust-scroll { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .trust-track { animation: none; }
+            .trust-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+            .trust-list[aria-hidden="true"] { display: none; }
+        }
+        @media (max-width: 700px) { .trust-section { padding-bottom: 3rem; } .trust-list { gap: 2.4rem; padding-right: 2.4rem; } .trust-logo-multiply { mix-blend-mode: multiply; }
+        .trust-mark { font-size: 1.25rem; } }
         .paths-section { padding: 0 6rem 6rem; position: relative; z-index: 1; }
         .paths-heading { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 500; letter-spacing: -0.03em; margin-bottom: 1.8rem; }
         .paths-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -179,7 +211,7 @@
             justify-content: center;
         }
 
-        .hero-photo picture { display: block; transform: translateX(4.75rem); }
+        .hero-photo picture { display: block; transform: translateX(clamp(0px, calc(100vw - 1420px), 4.75rem)); }
 
         .photo-placeholder {
             width: 100%;
@@ -785,6 +817,30 @@
         </div>
     </section>
 
+    <section class="trust-section" aria-labelledby="trust-label">
+        <p class="trust-label" id="trust-label">Trusted by builders, businesses &amp; brands</p>
+        <div class="trust-marquee">
+            <div class="trust-track">
+                <ul class="trust-list">
+                    <li><a class="trust-item" href="ehi-babic.html"><img src="images/ehi-logo.png" alt="" width="30" height="34"><span class="trust-mark tm-ehi">Ehi Babić</span></a></li>
+                    <li><a class="trust-item" href="concept-one.html"><img src="images/concept-one-logo.png" alt="Concept One" height="28" class="trust-logo-multiply" style="height:20px"></a></li>
+                    <li><a class="trust-item" href="kerri.html"><img src="images/kerri-logo.png" alt="Kerri salon keramike" height="40" class="trust-logo-multiply" style="height:32px"></a></li>
+                    <li><span class="trust-item"><img src="images/forge-logo.png" alt="Forge" height="30" style="height:22px"></span></li>
+                    <li><span class="trust-item"><img src="images/gust-logo.png" alt="Gu&scaron;t Beauty Boutique" width="55" height="34" class="trust-logo-multiply"></span></li>
+                    <li><a class="trust-item" href="welcome-book.html"><span class="trust-mark tm-hosnjak">Apartmani <b>Ho&scaron;njak</b></span></a></li>
+                </ul>
+                <ul class="trust-list" aria-hidden="true">
+                    <li><span class="trust-item"><img src="images/ehi-logo.png" alt="" width="30" height="34"><span class="trust-mark tm-ehi">Ehi Babić</span></span></li>
+                    <li><span class="trust-item"><img src="images/concept-one-logo.png" alt="Concept One" height="28" class="trust-logo-multiply" style="height:20px"></span></li>
+                    <li><span class="trust-item"><img src="images/kerri-logo.png" alt="Kerri salon keramike" height="40" class="trust-logo-multiply" style="height:32px"></span></li>
+                    <li><span class="trust-item"><img src="images/forge-logo.png" alt="Forge" height="30" style="height:22px"></span></li>
+                    <li><span class="trust-item"><img src="images/gust-logo.png" alt="" width="55" height="34" class="trust-logo-multiply"></span></li>
+                    <li><span class="trust-item"><span class="trust-mark tm-hosnjak">Apartmani <b>Ho&scaron;njak</b></span></span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section class="paths-section">
         <h2 class="paths-heading">What are you here for?</h2>
         <div class="paths-grid">
@@ -802,7 +858,7 @@
             <div>
                 <p class="about-eyebrow">✦ My story</p>
                 <h2 class="about-heading">From lab coats to <em>LLMs</em></h2>
-                <p class="about-body">I spent a decade doing biomedical research — pipettes, mass spectrometers, and a PhD that taught me how to untangle extraordinarily complex systems. Then AI happened, and I realised I could apply the exact same obsessive curiosity to something that ships. I've never looked back. I build AI systems the way I used to run experiments: methodically, relentlessly, and with an embarrassing amount of enthusiasm.</p>
+                <p class="about-body">I spent a decade doing biomedical research: pipettes, mass spectrometers, and a PhD that taught me how to untangle extraordinarily complex systems. Then AI happened, and I realised I could apply the exact same obsessive curiosity to something that ships. I've never looked back. I build AI systems the way I used to run experiments: methodically, relentlessly, and with an embarrassing amount of enthusiasm.</p>
                 <a href="blogs/blog.html" class="about-link">Read my full story →</a>
             </div>
             <div class="about-quote">"100% obsessed"</div>

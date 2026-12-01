@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work — Tamara</title>
+    <title>Work | Tamara</title>
     <meta name="description" content="Client work, products and selected experiments by Tamara Martinović, AI engineer, builder and writer.">
     <link rel="canonical" href="https://www.tamara.rocks/projects.html">
-    <meta property="og:title" content="Work — Tamara">
+    <meta property="og:title" content="Work | Tamara">
     <meta property="og:description" content="Projects by Tamara Martinović. AI tools, apps, and experiments built with LLMs and modern web technologies.">
     <meta property="og:url" content="https://www.tamara.rocks/projects.html">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@codewithtamara">
     <meta name="twitter:creator" content="@codewithtamara">
-    <meta name="twitter:title" content="Work — Tamara">
+    <meta name="twitter:title" content="Work | Tamara">
     <meta name="twitter:description" content="Projects by Tamara Martinović. AI tools, apps, and experiments.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,7 +417,7 @@
         .work-index-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
         .index-card { display:grid; grid-template-columns:minmax(0, 1fr) 170px; gap:1.5rem; align-items:center; min-height:250px; padding:2rem; border-radius:24px; text-decoration:none; color:var(--text); overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
         .index-card:hover { transform:translateY(-5px); box-shadow:0 18px 40px rgba(0,0,0,.08); }
-        .index-card-mint { background:var(--card-01); }.index-card-lavender { background:var(--card-03); }.index-card-teal { background:var(--card-04); }.index-card-pink { background:var(--card-02); }
+        .index-card-mint { background:var(--card-01); }.index-card-lavender { background:var(--card-03); }.index-card-teal { background:var(--card-04); }.index-card-pink { background:var(--card-02); }.index-card-peach { background:var(--card-08); }
         .index-card-label { color:var(--text-mid); font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }.index-card h3 { font-family:'Fraunces',serif; font-size:1.8rem; font-weight:500; letter-spacing:-.03em; line-height:1.05; margin:.6rem 0 .75rem; }.index-card p { color:var(--text-mid); font-size:.9rem; line-height:1.6; margin:0 0 1rem; }.index-card-link { font-size:.8rem; font-weight:700; border-bottom:1px solid currentColor; padding-bottom:.12rem; }.index-card-image { width:100%; height:170px; border-radius:14px; object-fit:cover; background:rgba(255,255,255,.55); }.index-card-logo { object-fit:contain; padding:1.3rem; }
         .experiment-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem; }.experiment-card { padding:1.25rem; background:#fff; border-radius:16px; text-decoration:none; color:var(--text); }.experiment-card:hover { background:var(--card-01); }.experiment-card h3 { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:500; margin:0 0 .4rem; }.experiment-card p { color:var(--text-mid); font-size:.82rem; line-height:1.5; margin:0; }.experiment-note { margin-top:1.25rem; color:var(--text-mid); font-size:.85rem; font-style:italic; }
         @media (max-width: 760px) { .work-index { padding:3rem 1.5rem 5rem; }.work-index-grid { grid-template-columns:1fr; }.experiment-grid { grid-template-columns:1fr 1fr; }.index-card { grid-template-columns:minmax(0,1fr) 130px; }.index-card-image { height:140px; } }
@@ -1083,8 +1083,8 @@
             <h2 class="work-group-title" id="products-title">Products</h2>
             <p class="work-group-intro">Tools I built, launched, and put in front of real users.</p>
             <div class="work-index-grid">
-                <a class="index-card index-card-teal" href="legal-monitor.html"><div><span class="index-card-label">Product</span><h3>AI Legal Monitor</h3><p>A daily legal-change briefing and assistant for Croatian accountants.</p><span class="index-card-link">Explore project →</span></div><img class="index-card-image" src="images/kompas-ai-demo.gif" alt="AI Legal Monitor in use"></a>
                 <a class="index-card index-card-pink" href="welcome-book.html"><div><span class="index-card-label">Product</span><h3>Welcome Book</h3><p>A digital guest guide that gives holiday-rental guests the essentials from one QR code.</p><span class="index-card-link">Explore project →</span></div><img class="index-card-image index-card-logo" src="images/welcome-book-phone.png" alt="Welcome Book on a phone"></a>
+                <a class="index-card index-card-peach" href="advent-calendar.html"><div><span class="index-card-label">Christmas marketing campaign</span><h3>Advent calendar</h3><p>A branded online advent calendar for webshops: a new door and offer every day from 1 to 24 December, with discount codes that apply themselves in the cart.</p><span class="index-card-link">Explore project →</span></div><img class="index-card-image" src="images/advent-calendar.jpg" alt="Online advent calendar with 24 gift doors" loading="lazy"></a>
             </div>
         </section>
 
@@ -1093,6 +1093,7 @@
             <p class="work-group-intro">Small projects, odd ideas, and useful lessons.</p>
             <div class="experiment-grid">
                 <a class="experiment-card" href="https://vibeordev.com" target="_blank" rel="noopener"><h3>Vibe Coder or True Dev?</h3><p>An AI fundamentals quiz with a live leaderboard.</p></a>
+                <a class="experiment-card" href="legal-monitor.html"><h3>AI Legal Monitor</h3><p>A daily legal-change briefing and assistant for Croatian accountants.</p></a>
                 <article class="experiment-card"><h3>Erin AI</h3><p>An early experiment in helpful, conversational AI.</p></article>
                 <article class="experiment-card"><h3>Ferros AI</h3><p>A practical AI tool explored from idea to interface.</p></article>
                 <article class="experiment-card"><h3>Stack Digest</h3><p>A tiny project for making a noisy feed more useful.</p></article>
