@@ -37,6 +37,14 @@ h1.site-title em { font-family: inherit; font-size: inherit; font-style: italic;
 .site-header .nav-link:hover { color: #1a1714; }
 .site-header .nav-link.active { color: #1a1714; text-decoration: underline; text-decoration-color: #e8637e; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .site-header .nav-right { display: flex; width: auto; align-items: center; justify-content: flex-end; margin: 0; padding: 0; }
+/* Visitor counter: top right of the header */
+.site-header .visitor-counter { display: inline-flex; align-items: center; gap: .55rem; padding: .32rem .58rem; border: 1px solid rgba(26, 23, 20, .13); border-radius: 999px; background: rgba(255, 255, 255, .62); color: #6b6560; box-shadow: 2px 2px 0 #f5a7b8; font-family: 'Courier New', monospace; line-height: 1; }
+.site-header .visitor-counter-label { color: #a09890; font-size: .58rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.site-header .visitor-counter-number { min-width: 5.4rem; color: #3bad82; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-align: right; font-variant-numeric: tabular-nums; }
+.site-header .visitor-counter-number.is-ready { animation: counter-flash .45s steps(2, end) 2; }
+@keyframes counter-flash { 50% { color: #e8637e; } }
+@media (max-width: 640px) { .site-header .visitor-counter { padding: .28rem .4rem .28rem .5rem; gap: .3rem; } .site-header .visitor-counter-label { font-size: .5rem; } .site-header .visitor-counter-number { min-width: 4.2rem; font-size: .68rem; } }
+
 .site-header a:focus-visible, .site-footer a:focus-visible { outline: 3px solid #7b6bd6; outline-offset: 5px; border-radius: 4px; }
 
 .site-footer { display: block; position: relative; z-index: 6; width: 100%; margin: 2rem 0 0; padding: 0; background: #f1ebf7; border-top: 1px solid #ddd2e7; line-height: 1.6; }

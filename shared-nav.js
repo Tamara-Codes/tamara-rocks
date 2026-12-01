@@ -15,7 +15,7 @@
     <div class="nav-links">${pages.map(([key, label, href]) => `
         <a href="${href}" class="nav-link${key === active ? ' active' : ''}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     </div>
-    <div class="nav-right" aria-hidden="true"></div>
+    <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
 </nav>`;
     }
 
@@ -44,7 +44,7 @@
         </div>
         <div class="site-footer-bottom">
             <p>© 2025 Tamara Martinović</p>
-            <div class="site-footer-meta"><span>Based in Croatia</span><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+            <div class="site-footer-meta"><span>Based in Croatia</span></div>
         </div>
     </div>
 </footer>`;
