@@ -392,6 +392,31 @@
             padding-bottom: 0.15rem;
         }
 
+        /* ── AI Workshops & Training ── */
+        .training-section { padding: 0 6rem 6rem; position: relative; z-index: 1; }
+        .training-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; background: #fff; border: 1px solid rgba(0,0,0,.05); border-radius: 28px; padding: 3rem 3.5rem; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+        .training-inner.visible { opacity: 1; transform: translateY(0); }
+        .training-eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-deep); margin-bottom: 1rem; }
+        .training-heading { font-family: 'Fraunces', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
+        .training-heading em { font-style: italic; font-weight: 300; color: var(--mint-deep); }
+        .training-intro { font-size: .92rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.4rem; }
+        .training-creds { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+        .training-creds li { padding: .4rem .75rem; border-radius: 999px; font-size: .74rem; font-weight: 700; color: var(--text); }
+        .training-creds li:nth-child(1) { background: var(--card-01); }
+        .training-creds li:nth-child(2) { background: var(--card-02); }
+        .training-creds li:nth-child(3) { background: var(--card-03); }
+        .training-offer { display: flex; flex-direction: column; justify-content: center; }
+        .training-list { list-style: none; display: grid; gap: .75rem; margin-bottom: 1.8rem; }
+        .training-list li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .4rem; font-size: .92rem; line-height: 1.55; color: var(--text); }
+        .training-list li::before { content: '✦'; color: var(--mint-deep); font-size: .8rem; line-height: 1.9; }
+        .training-cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: .8rem 1.3rem; border-radius: 12px; background: var(--text); color: var(--bg); box-shadow: 4px 4px 0 var(--mint); font-size: .85rem; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .training-cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--mint); }
+        .training-cta:focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 4px; }
+        @media (max-width: 900px) { .training-inner { grid-template-columns: 1fr; gap: 2rem; } }
+        @media (max-width: 768px) { .training-section { padding: 0 1.5rem 5rem; } .training-inner { padding: 2rem; } }
+        @media (max-width: 480px) { .training-section { padding: 0 1rem 4rem; } .training-inner { padding: 1.5rem; } .training-cta { align-self: stretch; justify-content: center; } }
+        @media (prefers-reduced-motion: reduce) { .training-inner { opacity: 1; transform: none; transition: none; } }
+
         /* ── About teaser ── */
         .about-teaser {
             padding: 0 6rem 6rem;
@@ -853,6 +878,30 @@
         </div>
     </section>
 
+    <section class="training-section" id="ai-training" aria-labelledby="training-heading">
+        <div class="training-inner" data-observe>
+            <div>
+                <p class="training-eyebrow">✦ For companies &amp; professionals</p>
+                <h2 class="training-heading" id="training-heading">AI Workshops <em>&amp; Training</em></h2>
+                <p class="training-intro">I help professionals and teams move beyond basic AI conversations and start using AI to solve real problems in their everyday work. With a PhD in medicinal chemistry, 15 years of scientific research and teaching experience, and a background in AI engineering, I bridge the gap between technology and its practical application.</p>
+                <ul class="training-creds" aria-label="Background">
+                    <li>PhD, medicinal chemistry</li>
+                    <li>15 years research &amp; teaching</li>
+                    <li>AI engineering</li>
+                </ul>
+            </div>
+            <div class="training-offer">
+                <ul class="training-list">
+                    <li>Practical AI training for companies and professionals</li>
+                    <li>AI applications in science, research and engineering</li>
+                    <li>AI agents and business workflow automation</li>
+                    <li>Customised workshops tailored to your team&rsquo;s needs and experience</li>
+                </ul>
+                <a href="#contact" class="training-cta" data-prefill="I'd like to discuss an AI workshop for my team.">Discuss a workshop →</a>
+            </div>
+        </div>
+    </section>
+
     <section class="about-teaser">
         <div class="about-inner" data-observe>
             <div>
@@ -1002,6 +1051,13 @@
             });
         }, { threshold: 0.1 });
         document.querySelectorAll('[data-observe]').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('[data-prefill]').forEach(link => {
+            link.addEventListener('click', () => {
+                const message = document.getElementById('contact-message');
+                if (message && !message.value.trim()) message.value = link.dataset.prefill;
+            });
+        });
 
     </script>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
