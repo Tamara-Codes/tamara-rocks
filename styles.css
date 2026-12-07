@@ -375,6 +375,13 @@ nav {
 
 .form-submit:hover { opacity: 0.9; }
 .form-submit:active { transform: translateY(1px); }
+.form-submit:disabled { opacity: 0.6; cursor: wait; }
+
+.form-status {
+    color: #fff;
+    text-align: center;
+}
+.form-status:empty { display: none; }
 
 .contact-or {
     color: rgba(255,255,255,0.7);
