@@ -156,6 +156,18 @@ const listItem = story => `            <li>
                 </a>
             </li>`;
 
+// The home page shows the picture straight away, and the subtitle on hover.
+const homeCard = story => `            <li>
+                <a class="home-card" href="/stories/${story.slug}">
+                    <div class="home-card-picture">${story.image ? `
+                        <img src="${story.image}" alt="" loading="lazy">` : ''}
+                        <p>${escape(story.excerpt)}</p>
+                    </div>
+                    <h3>${escape(story.title)}</h3>
+                    ${meta(story)}
+                </a>
+            </li>`;
+
 // Replaces what sits between two marker comments, keeping the file's line endings.
 function fill(file, name, content) {
   const filename = path.join(root, file);
@@ -181,6 +193,7 @@ function write(stories) {
   const all = [...known.values()].sort((a, b) => b.date.localeCompare(a.date));
   fs.writeFileSync(indexFile, `${JSON.stringify(all, null, 2)}\n`);
   fill('stories.html', 'stories', all.map(listItem).join('\n'));
+  fill('index.html', 'latest', all.slice(0, 3).map(homeCard).join('\n'));
   fill('sitemap.xml', 'stories', all.map(story => `  <url>
     <loc>${SITE}/stories/${story.slug}</loc>
     <lastmod>${story.date}</lastmod>

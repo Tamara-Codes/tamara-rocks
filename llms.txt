@@ -14,4 +14,4 @@ X: https://x.com/codewithtamara
 
 ## Also building
 
-- Nos Astra (https://nosastra.co): a one-person software studio — Welcome Book, Maštograd, StackLight.
+- Nos Astra, a one-person software studio: Welcome Book, Maštograd, StackLight.

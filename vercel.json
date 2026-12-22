@@ -13,6 +13,10 @@
       "destination": "/stories.html"
     },
     {
+      "source": "/legal",
+      "destination": "/legal.html"
+    },
+    {
       "source": "/work",
       "destination": "/projects.html"
     }
