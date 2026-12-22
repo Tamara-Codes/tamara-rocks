@@ -102,3 +102,29 @@ body.site-game { padding: 0; }
     .site-header .nav-name { font-size: .8rem; }
     .site-header .nav-link { font-size: .875rem; }
 }
+
+/* Compact footer in the page's own cream, with only a thin line above it. */
+.site-footer { margin-top: 1rem; background: var(--bg, #FFFBF6); border-top-color: #eae2d9; }
+.site-footer-inner { max-width: 1080px; padding: 1.75rem 1.5rem 1rem; }
+.site-footer-main { grid-template-columns: minmax(0, 1.8fr) minmax(130px, 1fr) minmax(130px, 1fr); gap: 2rem; padding-bottom: 1.25rem; }
+.site-footer .site-footer-name { font-size: 1.15rem; }
+.site-footer-brand p { margin: .25rem 0 .4rem; font-size: .875rem; }
+.site-footer .site-footer-email { font-size: .875rem; }
+.site-footer-column h2 { margin-bottom: .35rem; font-size: .7rem; }
+.site-footer-column ul { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; }
+.site-footer-column a { min-height: 28px; font-size: .875rem; font-weight: 400; }
+.site-footer-bottom { padding-top: .75rem; border-top-color: #eae2d9; }
+.site-footer-bottom p, .site-footer-meta { font-size: .8rem; }
+@media (max-width: 640px) {
+    .site-footer-inner { padding-top: 1.5rem; }
+    .site-footer-main { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .site-footer-column ul { display: block; }
+    .site-footer-column a { min-height: 34px; }
+}
+/* One soft pink circle, like the one behind the header. */
+.site-footer {
+    border-top: 0;
+    background:
+        radial-gradient(ellipse 260px 50% at 90% 50%, rgba(245, 167, 184, .3), transparent),
+        var(--bg, #FFFBF6);
+}
