@@ -1,0 +1,47 @@
+.stories { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.stories-intro { margin-top: 1rem; font-size: 1.05rem; color: var(--text-mid); }
+.story-meta { font-size: .8rem; font-weight: 600; color: var(--text-mid); }
+/* Each story is a slim title strip. Hovering or focusing it pops out a picture card. */
+.story-list { display: grid; gap: .75rem; list-style: none; margin: 2.5rem 0 0; }
+.story-list li:nth-child(6n+1) { --card: var(--card-02); }
+.story-list li:nth-child(6n+2) { --card: var(--card-03); }
+.story-list li:nth-child(6n+3) { --card: var(--card-01); }
+.story-list li:nth-child(6n+4) { --card: var(--card-07); }
+.story-list li:nth-child(6n+5) { --card: var(--card-04); }
+.story-list li:nth-child(6n) { --card: var(--card-06); }
+.story-link { position: relative; display: block; padding: 1.25rem 1.5rem; border-radius: 16px; background: var(--card); color: var(--text); text-decoration: none; cursor: pointer; }
+.story-title, .story-card-title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.25rem, 2.6vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
+.story-link:focus-visible { outline: 3px solid #7b6bd6; outline-offset: 4px; }
+/* The card floats over its neighbours, so nothing moves and the pointer stays on the strip. */
+.story-card { position: absolute; z-index: 2; top: 50%; left: -1rem; right: -1rem; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-height: 340px; padding: 1.75rem; overflow: hidden; border-radius: 24px; background: var(--card); box-shadow: 0 24px 60px #1a171440; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(-50%) scale(.96); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.story-card.has-cover { color: #fff; }
+.story-cover { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.has-cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #1a1714f2 25%, #1a1714a6 60%, #1a171426); }
+.story-card .story-excerpt { line-height: 1.55; }
+.story-card .story-meta { color: inherit; }
+.story-link:is(:hover, :focus-visible) { z-index: 2; }
+.story-link:is(:hover, :focus-visible) .story-card { opacity: 1; visibility: visible; transform: translateY(-50%); }
+/* Touch screens cannot hover, so they see the cards. */
+@media (hover: none) {
+    .story-list { gap: 1.25rem; }
+    .story-link { padding: 0; background: none; }
+    .story-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .story-card { position: relative; top: auto; left: auto; right: auto; min-height: 280px; padding: 1.5rem; box-shadow: none; pointer-events: auto; opacity: 1; visibility: visible; transform: none; }
+    .story-link:is(:hover, :focus-visible) .story-card { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .story-card { transition: none; }
+}
+.stories-back { display: inline-block; margin: 0 0 1.5rem; font-weight: 700; color: #78425a; text-underline-offset: 4px; cursor: pointer; }
+.story-heading { margin-bottom: .75rem; font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+.story-body { margin: 2rem 0 3rem; font-size: 1.125rem; line-height: 1.8; overflow-wrap: break-word; }
+.story-body p, .story-body ul, .story-body ol, .story-body blockquote, .story-body pre { margin-bottom: 1.25rem; }
+.story-body h3, .story-body h4 { margin: 2.25rem 0 .75rem; font-family: 'Fraunces', Georgia, serif; font-weight: 500; line-height: 1.25; }
+.story-body h3 { font-size: 1.5rem; }
+.story-body ul, .story-body ol { padding-left: 1.5rem; }
+.story-body blockquote { padding-left: 1.25rem; border-left: 3px solid var(--pink); color: var(--text-mid); }
+.story-body pre { overflow-x: auto; }
+.story-body a { color: #78425a; cursor: pointer; }
+.story-body figure { margin: 2rem 0; }
+.story-body img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.story-body figcaption { margin-top: .5rem; font-size: .875rem; text-align: center; color: var(--text-mid); }

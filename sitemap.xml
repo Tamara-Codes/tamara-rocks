@@ -46,8 +46,34 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.tamara.rocks/blogs/blog.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.tamara.rocks/stories</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
+  <!-- stories:start -->
+  <url>
+    <loc>https://www.tamara.rocks/stories/maybe-i-should-start-selling-fog</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.tamara.rocks/stories/im-an-ai-engineer-and-i-ve-decided-to-stop-trying-to-sell-ai</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.tamara.rocks/stories/from-washing-dishes-to-running-my-own-company</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.tamara.rocks/stories/i-left-science-but-apparently-science-never-left-me</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.tamara.rocks/stories/two-years-into-tech-i-started-my-own-business</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.tamara.rocks/stories/i-took-the-scenic-route-into-tech</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <!-- stories:end -->
 </urlset>

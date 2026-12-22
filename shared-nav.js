@@ -4,8 +4,8 @@
     else shell.mount(document);
 })(function () {
     const pages = [
-        ['home', 'Home', '/'], ['work', 'Work', '/projects.html'],
-        ['about', 'About', '/blogs/blog.html'],
+        ['home', 'Home', '/'], ['stories', 'Stories', '/stories'],
+        ['work', 'Work', '/projects.html'],
         ['cv', 'CV', '/cv.html'],
     ];
 

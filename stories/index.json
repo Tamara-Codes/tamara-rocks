@@ -1,0 +1,50 @@
+[
+  {
+    "image": "/images/stories/1-X6M6cbMS_M-8pj0p4INEuw.webp",
+    "slug": "maybe-i-should-start-selling-fog",
+    "title": "Maybe I Should Start Selling Fog",
+    "date": "2026-12-19",
+    "minutes": 3,
+    "excerpt": "What starting my own business has taught me about the difference between creating value and selling the perception of it."
+  },
+  {
+    "image": "/images/stories/1-IY0hSKxPEcsNUaDq0mq2hw.webp",
+    "slug": "im-an-ai-engineer-and-i-ve-decided-to-stop-trying-to-sell-ai",
+    "title": "I’m an AI engineer, and I’ve decided to stop trying to sell AI",
+    "date": "2026-12-13",
+    "minutes": 3,
+    "excerpt": "What starting my own business taught me about the difference between technology and opportunity."
+  },
+  {
+    "image": "/images/stories/1-vTfNrn76puVGnDBhQmo-AQ.webp",
+    "slug": "from-washing-dishes-to-running-my-own-company",
+    "title": "From washing dishes to running my own company",
+    "date": "2026-12-10",
+    "minutes": 5,
+    "excerpt": "By the age of 19, I had already failed at three different jobs."
+  },
+  {
+    "image": "/images/stories/0-IPZBeEZg0vaZGBG7.webp",
+    "slug": "i-left-science-but-apparently-science-never-left-me",
+    "title": "I Left Science, but Apparently Science Never Left Me",
+    "date": "2026-12-08",
+    "minutes": 4,
+    "excerpt": "How 15 years in research shaped the way I build products, approach business and deal with failure."
+  },
+  {
+    "image": "/images/stories/0-MHI_fCGkOKeupgAN.webp",
+    "slug": "two-years-into-tech-i-started-my-own-business",
+    "title": "Two Years Into Tech, I Started My Own Business",
+    "date": "2026-12-06",
+    "minutes": 2,
+    "excerpt": "Apparently, changing careers at 35 wasn’t enough."
+  },
+  {
+    "image": "/images/stories/1-Lf6TXFJCU42iiDFENVxJqQ.webp",
+    "slug": "i-took-the-scenic-route-into-tech",
+    "title": "I Took the Scenic Route Into Tech",
+    "date": "2026-12-05",
+    "minutes": 4,
+    "excerpt": "From mass spectrometers to LLMs: how a molecular biologist accidentally became an AI engineer."
+  }
+]
