@@ -61,6 +61,7 @@ h1.site-title em { font-family: inherit; font-size: inherit; font-style: italic;
 .site-footer-column a:hover { color: #8e3453; text-decoration: underline; text-underline-offset: 4px; }
 .site-footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid #d6c9df; }
 .site-footer-bottom p { margin: 0; color: #5a535f; font-size: .875rem; font-weight: 400; line-height: 1.5; }
+.site-footer-legal { color: inherit; text-underline-offset: 4px; }
 .site-footer-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1.25rem; color: #5a535f; font-size: .875rem; }
 .site-footer .visitor-counter { display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .65rem; background: #ffffff80; border: 1px solid #d6c9df; border-radius: 999px; box-shadow: none; line-height: 1; font-family: 'Courier New', monospace; }
 .site-footer .visitor-counter-label { color: #6b626f; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
@@ -101,3 +102,68 @@ body.site-game { padding: 0; }
     .site-header .nav-name { font-size: .8rem; }
     .site-header .nav-link { font-size: .875rem; }
 }
+
+/* Compact footer in the page's own cream, with only a thin line above it. */
+.site-footer { margin-top: 1rem; background: var(--bg, #FFFBF6); border-top-color: #eae2d9; }
+.site-footer-inner { max-width: 1080px; padding: 1.75rem 1.5rem 1rem; }
+.site-footer-main { grid-template-columns: minmax(0, 1.8fr) minmax(130px, 1fr) minmax(130px, 1fr); gap: 2rem; padding-bottom: 1.25rem; }
+.site-footer .site-footer-name { font-size: 1.15rem; }
+.site-footer-brand p { margin: .25rem 0 .4rem; font-size: .875rem; }
+.site-footer .site-footer-email { font-size: .875rem; }
+.site-footer-column h2 { margin-bottom: .35rem; font-size: .7rem; }
+.site-footer-column ul { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; }
+.site-footer-column a { min-height: 28px; font-size: .875rem; font-weight: 400; }
+.site-footer-bottom { padding-top: .75rem; border-top-color: #eae2d9; }
+.site-footer-bottom p, .site-footer-meta { font-size: .8rem; }
+@media (max-width: 640px) {
+    .site-footer-inner { padding-top: 1.5rem; }
+    .site-footer-main { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .site-footer-column ul { display: block; }
+    .site-footer-column a { min-height: 34px; }
+}
+/* One soft pink circle, like the one behind the header. */
+.site-footer {
+    border-top: 0;
+    background:
+        radial-gradient(ellipse 260px 50% at 90% 50%, rgba(245, 167, 184, .3), transparent),
+        var(--bg, #FFFBF6);
+}
+
+/* Work with me is a small button, set apart from the other menu links. */
+.site-header .nav-link.nav-cta { min-height: 34px; margin-left: .5rem; padding: 0 .9rem; border-radius: 999px; background: #a8e6cf; color: #1a1714; font-size: .875rem; font-weight: 700; text-decoration: none; }
+.site-header .nav-link.nav-cta:hover { background: #c6f0dc; }
+.site-header .nav-link.nav-cta.active { box-shadow: 2px 2px 0 #e8637e; }
+@media (max-width: 640px) { .site-header .nav-link.nav-cta { margin-left: 0; } }
+
+/* Buttons look like keyboard keys: they stand on a solid edge and sink into it when pressed. */
+:is(a.hero-route, .offer-button, .site-header .nav-link.nav-cta, .reach-links a, a.case-cta, a.hero-cta, .btn, .replay-btn, .choice) {
+    --edge: #cfc5b9;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--edge), 0 8px 12px rgba(26, 23, 20, .16) !important;
+    transform: translateY(0) !important;
+    transition: transform .08s ease, box-shadow .08s ease, background-color .2s ease !important;
+}
+:is(a.hero-route-primary, .offer-button) { --edge: #e8637e !important; }
+:is(a.hero-route-secondary, .site-header .nav-link.nav-cta) { --edge: #3bad82 !important; }
+:is(a.hero-route, .offer-button, .site-header .nav-link.nav-cta, .reach-links a, a.case-cta, a.hero-cta, .btn, .replay-btn, .choice):active {
+    box-shadow: 0 0 0 var(--edge), 0 1px 2px rgba(26, 23, 20, .16) !important;
+    transform: translateY(5px) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(a.hero-route, .offer-button, .site-header .nav-link.nav-cta, .reach-links a, a.case-cta, a.hero-cta, .btn, .replay-btn, .choice) { transition: none !important; }
+}
+/* Hovering pushes the key most of the way down; clicking presses it flat. */
+@media (hover: hover) {
+    :is(a.hero-route, .offer-button, .site-header .nav-link.nav-cta, .reach-links a, a.case-cta, a.hero-cta, .btn, .replay-btn, .choice):hover:not(:active) {
+        box-shadow: 0 2px 0 var(--edge), 0 3px 5px rgba(26, 23, 20, .16) !important;
+        transform: translateY(3px) !important;
+    }
+}
+/* Each home page card is one big key: hovering pushes it down, clicking presses it flat. */
+.way { --edge: #3bad82; box-shadow: 0 9px 0 var(--edge), 0 14px 22px rgba(26, 23, 20, .14); transition: transform .1s ease, box-shadow .1s ease; }
+.way-lavender { --edge: #a99fe0; }
+@media (hover: hover) {
+    .way:hover { transform: translateY(6px); box-shadow: 0 3px 0 var(--edge), 0 5px 9px rgba(26, 23, 20, .14); }
+}
+.way:active { transform: translateY(9px); box-shadow: 0 0 0 var(--edge), 0 1px 3px rgba(26, 23, 20, .14); }
+@media (prefers-reduced-motion: reduce) { .way { transition: none; } }

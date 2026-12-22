@@ -55,3 +55,23 @@ test('reports failures instead of pretending success', async () => {
   assert.equal((await call(valid, { key: '' })).res.code, 503);
   assert.equal((await call(valid, { method: 'GET' })).res.code, 405);
 });
+
+test('a session request needs no business and has its own subject', async () => {
+  const { res, sent } = await call({ name: 'Ana', email: 'ana@example.com', message: 'Help', topic: 'session' });
+  assert.equal(res.code, 200);
+  assert.equal(sent[0].payload.subject, 'Session request from tamara.rocks');
+  assert.doesNotMatch(sent[0].payload.text, /Business:/);
+});
+
+test('a project enquiry has its own subject', async () => {
+  const { res, sent } = await call({ name: 'Ana', email: 'ana@example.com', message: 'Build', topic: 'project' });
+  assert.equal(res.code, 200);
+  assert.equal(sent[0].payload.subject, 'Project enquiry from tamara.rocks');
+});
+
+test('project details are included only for project enquiries', async () => {
+  const body = { name: 'Ana', email: 'ana@example.com', message: 'Build', company: 'Acme' };
+  const project = (await call({ ...body, topic: 'project' })).sent[0].payload.text;
+  assert.match(project, /Company: Acme\n\nBuild/);
+  assert.doesNotMatch((await call({ ...body, topic: 'session' })).sent[0].payload.text, /Acme/);
+});

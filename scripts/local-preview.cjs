@@ -16,7 +16,11 @@ http.createServer(async (req, res) => {
     if (pathname === '/api/visitor-count') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"visits":0}'); }
     if (pathname.startsWith('/_vercel/')) { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(); }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); return res.end(); }
-    pathname = ({ '/': '/index.html', '/work': '/projects.html', '/about': '/blogs/blog.html' })[pathname] || pathname;
+    if (['/about', '/blogs/blog.html'].includes(pathname)) {
+      res.writeHead(308, { Location: '/stories/i-took-the-scenic-route-into-tech' }); return res.end();
+    }
+    pathname = ({ '/': '/index.html', '/work': '/projects.html', '/legal': '/legal.html', '/work-with-me': '/work-with-me.html', '/stories': '/stories.html' })[pathname] || pathname;
+    if (/^\/stories\/[a-z0-9-]+$/.test(pathname)) pathname += '.html';
     if (pathname.split(/[\\/]/).some(part => part.startsWith('.') || ['api', 'node_modules', 'tests', 'scripts', 'migrations', 'docs'].includes(part))) {
       res.writeHead(404); return res.end();
     }

@@ -1,4 +1,4 @@
-const TO_EMAIL = 'tamara@nosastra.co';
+const TO_EMAIL = 'codewithtamara@gmail.com';
 const DEFAULT_FROM = 'tamara.rocks <contact@tamara.rocks>';
 const LIMITS = { name: 100, email: 200, business: 200, message: 5000 };
 
@@ -15,15 +15,27 @@ module.exports = async function contact(req, res) {
   // Bots fill the hidden field. Report success so they do not retry.
   if (body._honey) return res.status(200).json({ ok: true });
 
+  const session = body.topic === 'session';
+  const project = body.topic === 'project';
   const fields = {};
   for (const [key, limit] of Object.entries(LIMITS)) {
     const value = typeof body[key] === 'string' ? body[key].trim() : '';
-    if (!value) return res.status(400).json({ error: 'Please fill in all the fields.' });
+    if (!value && !((session || project) && key === 'business')) return res.status(400).json({ error: 'Please fill in all the fields.' });
     if (value.length > limit) return res.status(400).json({ error: `The ${key} field is too long.` });
     fields[key] = value;
   }
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(fields.email)) {
     return res.status(400).json({ error: 'Please check your email address.' });
+  }
+
+  // Optional details for development enquiries.
+  let extras = '';
+  if (project) {
+    for (const [key, label] of [['company', 'Company']]) {
+      const value = typeof body[key] === 'string' ? body[key].trim() : '';
+      if (value.length > 200) return res.status(400).json({ error: `The ${key} field is too long.` });
+      if (value) extras += `\n${label}: ${value}`;
+    }
   }
 
   if (!process.env.RESEND_API_KEY) {
@@ -42,9 +54,10 @@ module.exports = async function contact(req, res) {
         from: process.env.RESEND_FROM_EMAIL || DEFAULT_FROM,
         to: TO_EMAIL,
         reply_to: fields.email,
-        subject: 'New inquiry from tamara.rocks',
+        subject: session ? 'Session request from tamara.rocks'
+          : project ? 'Project enquiry from tamara.rocks' : 'New inquiry from tamara.rocks',
         // Plain text only, so visitor input is never rendered as HTML.
-        text: `Name: ${fields.name}\nEmail: ${fields.email}\nBusiness: ${fields.business}\n\n${fields.message}`
+        text: `Name: ${fields.name}\nEmail: ${fields.email}${session || project ? '' : `\nBusiness: ${fields.business}`}${extras}\n\n${fields.message}`
       }),
       signal: AbortSignal.timeout(8000)
     });

@@ -5,15 +5,37 @@
       "destination": "/api/retired"
     },
     {
-      "source": "/work",
-      "destination": "/projects.html"
+      "source": "/stories/:slug([a-z0-9-]+)",
+      "destination": "/stories/:slug.html"
     },
     {
-      "source": "/about",
-      "destination": "/blogs/blog.html"
+      "source": "/stories",
+      "destination": "/stories.html"
+    },
+    {
+      "source": "/legal",
+      "destination": "/legal.html"
+    },
+    {
+      "source": "/work-with-me",
+      "destination": "/work-with-me.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/projects.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/about",
+      "destination": "/stories/i-took-the-scenic-route-into-tech",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/blog.html",
+      "destination": "/stories/i-took-the-scenic-route-into-tech",
+      "permanent": true
+    },
     {
       "source": "/(.*)",
       "has": [

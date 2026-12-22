@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work with me | Tamara</title>
+    <meta name="description" content="A 1:1 consultation to plan what you could build with AI, or custom software built for your business.">
+    <link rel="canonical" href="https://www.tamara.rocks/work-with-me">
+    <meta property="og:title" content="Work with me | Tamara">
+    <meta property="og:description" content="A 1:1 consultation to plan what you could build with AI, or custom software built for your business.">
+    <meta property="og:url" content="https://www.tamara.rocks/work-with-me">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/stories.css">
+    <style>
+        .offer { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .offer-lead { max-width: 560px; font-size: 1.125rem; color: var(--text-mid); }
+        .offer-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+        .offer-card { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 2rem; border-radius: 24px; }
+        .offer-card-mint { background: var(--mint); }
+        .offer-card-lavender { background: var(--card-03); }
+        .offer-label { font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+        .offer h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+        .offer-card ul { padding-left: 1.1rem; }
+        .offer-price { margin-top: auto; padding-top: .75rem; font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; }
+        .offer-button { display: inline-block; padding: .85rem 1.4rem; border: 0; border-radius: 12px; background: var(--text); color: var(--bg); box-shadow: 4px 4px 0 var(--pink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .offer-enquiry { max-width: 560px; margin: 0 auto; padding-top: 1rem; scroll-margin-top: 1rem; text-align: center; }
+        .offer-enquiry > p { margin-bottom: .75rem; }
+        .offer-enquiry h2 { margin: 2rem 0 1rem; }
+        .offer-form { display: flex; flex-direction: column; gap: 0; text-align: left; }
+        .offer-form fieldset { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-bottom: 1.25rem; border: 0; }
+        .offer-form label { margin: 0 0 .25rem; font-size: .9rem; font-weight: 700; line-height: 1.4; }
+        .offer-form input:not([type="radio"]), .offer-form textarea { width: 100%; margin-bottom: 1rem; padding: .8rem 1rem; border: 1px solid #1a171433; border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-size: 1rem; }
+        .offer-form textarea { resize: vertical; }
+        .offer-form :focus-visible { outline: 3px solid #7b6bd6; outline-offset: 2px; }
+        .offer-form .offer-button { align-self: center; }
+        .offer-form .form-status { min-height: 1.5rem; margin-top: .5rem; text-align: center; color: var(--text); font-size: .9rem; font-weight: 600; }
+        .offer-form .offer-project-fields { display: flex; flex-direction: column; }
+        .offer-form label span { font-weight: 400; color: var(--text-mid); }
+        .offer-enquiry:has(input[value="session"]:checked) .offer-project-fields { display: none; }
+        .offer-card { scroll-margin-top: 1rem; }
+        .offer-note { margin-top: 1.75rem; font-size: .9rem; color: var(--text-mid); }
+        .offer-enquiry:has(input[value="session"]:checked) .offer-note-project, .offer-enquiry:has(input[value="project"]:checked) .offer-note-session { display: none; }
+    </style>
+    <link rel="stylesheet" href="/site-shell.css">
+    <script defer src="/shared-nav.js"></script>
+    <script defer src="/visitor-counter.js"></script>
+    <script defer src="/contact-form.js"></script>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="site-header" aria-label="Main navigation">
+    <a href="/" class="nav-name">Tamara Martinović, PhD</a>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/stories" class="nav-link">Stories</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/work-with-me" class="nav-link nav-cta active" aria-current="page">Work with me</a>
+    </div>
+    <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+</nav>
+
+    <main id="main-content" class="offer">
+        <h1 class="story-heading">Let&rsquo;s work together.</h1>
+        <p class="offer-lead">Whether you want to build something yourself or need someone to build it for you, I can help.</p>
+
+        <div class="offer-cards">
+            <section class="offer-card offer-card-mint" id="consultation" aria-labelledby="offer-session">
+                <p class="offer-label">01 / For individuals</p>
+                <h2 id="offer-session">1:1 consultation</h2>
+                <p>Have a business idea, want to earn extra income using AI or need help figuring out your next steps?</p>
+                <p>We&rsquo;ll explore what you could build, who might pay for it and how to get started.</p>
+                <p class="offer-price">60 minutes · €90</p>
+                <a class="offer-button" href="#enquiry" data-topic="session">Request a session →</a>
+            </section>
+            <section class="offer-card offer-card-lavender" id="development" aria-labelledby="offer-project">
+                <p class="offer-label">02 / For businesses</p>
+                <h2 id="offer-project">Put AI to work in your business.</h2>
+                <p>I help small businesses identify where AI can save time, reduce repetitive work and improve existing processes. Then I build and integrate the solutions into the tools they already use.</p>
+                <ul>
+                    <li>AI workflow automation</li>
+                    <li>Custom AI assistants and agents</li>
+                    <li>Document processing and data extraction</li>
+                    <li>Integration with existing software and business tools</li>
+                    <li>Custom software development</li>
+                    <li>Hands-on AI training for your team</li>
+                </ul>
+                <p class="offer-price">Project-based pricing</p>
+                <a class="offer-button" href="#enquiry" data-topic="project">Discuss your project →</a>
+            </section>
+        </div>
+
+        <section class="offer-enquiry" id="enquiry" aria-labelledby="enquiry-heading">
+            <p>I&rsquo;ve built AI applications, sold digital products, developed software for businesses and started my own company at 40. I&rsquo;ve also built products absolutely nobody wanted.</p>
+            <p>I can help you avoid some of the mistakes I&rsquo;ve already made.</p>
+            <h2 id="enquiry-heading">Tell me what you need</h2>
+            <form class="contact-form offer-form" action="/api/contact" method="POST">
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <fieldset>
+                    <legend class="sr-only">What are you interested in?</legend>
+                    <label><input type="radio" name="topic" value="session" checked> 1:1 consultation</label>
+                    <label><input type="radio" name="topic" value="project"> Business project</label>
+                </fieldset>
+                <label for="session-name">Your name</label>
+                <input type="text" id="session-name" name="name" autocomplete="name" maxlength="100" required>
+                <label for="session-email">Your email</label>
+                <input type="email" id="session-email" name="email" autocomplete="email" maxlength="200" required>
+                <div class="offer-project-fields">
+                    <label for="project-company">Company <span>(optional)</span></label>
+                    <input type="text" id="project-company" name="company" maxlength="200">
+                </div>
+                <label for="session-message">What would you like help with?</label>
+                <textarea id="session-message" name="message" rows="5" maxlength="5000" placeholder="Tell me a little about yourself, your idea or what you&rsquo;re currently struggling with." required></textarea>
+                <button type="submit" class="form-submit offer-button">Send request →</button>
+                <p class="form-status" role="status"></p>
+            </form>
+            <p class="offer-note offer-note-session">I&rsquo;ll get back to you within 24 hours to arrange a time and send you the payment details.</p>
+            <p class="offer-note offer-note-project">I&rsquo;ll get back to you within 24 hours to talk about your project.</p>
+        </section>
+    </main>
+    <script>
+        const choose = topic => { document.querySelector(`.offer-form input[value="${topic}"]`).checked = true; };
+        document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => choose(link.dataset.topic)));
+        // Arriving from the home page card for development.
+        if (location.hash === '#development') choose('project');
+    </script>
+
+    <footer class="site-footer" id="site-footer" aria-label="Site footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
+                <p>AI engineering and software development.</p>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
+            </div>
+            <section class="site-footer-column" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explore</h2>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+            </section>
+            <section class="site-footer-column" aria-labelledby="footer-connect">
+                <h2 id="footer-connect">Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
+                    <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="site-footer-bottom">
+            <p>© 2025 Tamara Martinović</p>
+            <div class="site-footer-meta"><span>Based in Croatia</span><a class="site-footer-legal" href="/legal">Legal</a></div>
+        </div>
+    </div>
+</footer>
+
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

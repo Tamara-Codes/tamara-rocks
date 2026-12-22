@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tamara Martinović | AI Engineer, Builder &amp; Writer</title>
-    <meta name="description" content="I'm Tamara, an AI engineer and software developer in Croatia. I build software for businesses and write about what I learn along the way.">
+    <meta name="description" content="I'm Tamara, an AI engineer and former scientist in Croatia, building products with AI and telling the story as I go.">
     <link rel="canonical" href="https://www.tamara.rocks/">
     <meta property="og:title" content="Tamara Martinović | AI Engineer">
-    <meta property="og:description" content="I build software and practical AI solutions for businesses.">
+    <meta property="og:description" content="Building products with AI, and telling the story as I go.">
     <meta property="og:url" content="https://www.tamara.rocks/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.tamara.rocks/images/tamara-social-card.jpg">
@@ -19,7 +19,7 @@
     <meta name="twitter:site" content="@codewithtamara">
     <meta name="twitter:creator" content="@codewithtamara">
     <meta name="twitter:title" content="Tamara Martinović | AI Engineer">
-    <meta name="twitter:description" content="I build software and practical AI solutions for businesses.">
+    <meta name="twitter:description" content="Building products with AI, and telling the story as I go.">
     <meta name="twitter:image" content="https://www.tamara.rocks/images/tamara-social-card.jpg">
     <meta name="twitter:image:alt" content="Portrait of Tamara Martinović, AI engineer, builder and writer.">
     <script type="application/ld+json">
@@ -70,7 +70,6 @@
             animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards 0.1s;
         }
 
-        .hero-eyebrow::before { content: '✦'; color: var(--pink-deep); font-size: 0.85rem; line-height: 1; }
 
         .hero-name {
             font-family: 'Fraunces', serif;
@@ -393,29 +392,6 @@
         }
 
         /* ── AI Workshops & Training ── */
-        .training-section { padding: 0 6rem 6rem; position: relative; z-index: 1; }
-        .training-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; background: #fff; border: 1px solid rgba(0,0,0,.05); border-radius: 28px; padding: 3rem 3.5rem; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-        .training-inner.visible { opacity: 1; transform: translateY(0); }
-        .training-eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-deep); margin-bottom: 1rem; }
-        .training-heading { font-family: 'Fraunces', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
-        .training-heading em { font-style: italic; font-weight: 300; color: var(--mint-deep); }
-        .training-intro { font-size: .92rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.4rem; }
-        .training-creds { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
-        .training-creds li { padding: .4rem .75rem; border-radius: 999px; font-size: .74rem; font-weight: 700; color: var(--text); }
-        .training-creds li:nth-child(1) { background: var(--card-01); }
-        .training-creds li:nth-child(2) { background: var(--card-02); }
-        .training-creds li:nth-child(3) { background: var(--card-03); }
-        .training-offer { display: flex; flex-direction: column; justify-content: center; }
-        .training-list { list-style: none; display: grid; gap: .75rem; margin-bottom: 1.8rem; }
-        .training-list li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .4rem; font-size: .92rem; line-height: 1.55; color: var(--text); }
-        .training-list li::before { content: '✦'; color: var(--mint-deep); font-size: .8rem; line-height: 1.9; }
-        .training-cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: .8rem 1.3rem; border-radius: 12px; background: var(--text); color: var(--bg); box-shadow: 4px 4px 0 var(--mint); font-size: .85rem; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
-        .training-cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--mint); }
-        .training-cta:focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 4px; }
-        @media (max-width: 900px) { .training-inner { grid-template-columns: 1fr; gap: 2rem; } }
-        @media (max-width: 768px) { .training-section { padding: 0 1.5rem 5rem; } .training-inner { padding: 2rem; } }
-        @media (max-width: 480px) { .training-section { padding: 0 1rem 4rem; } .training-inner { padding: 1.5rem; } .training-cta { align-self: stretch; justify-content: center; } }
-        @media (prefers-reduced-motion: reduce) { .training-inner { opacity: 1; transform: none; transition: none; } }
 
         /* ── About teaser ── */
         .about-teaser {
@@ -794,11 +770,45 @@
             .path-card h3 { font-size: 1.45rem; }
             .path-next { font-size: 0.56rem; }
         }
+        .latest-stories { max-width: 1128px !important; }
+        .home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; list-style: none; margin: 2rem 0 0; padding: 0; }
+        .home-card { display: block; color: var(--text); text-decoration: none; cursor: pointer; }
+        .home-card-picture { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px; background: var(--card-03); }
+        .home-card-picture img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .home-card-picture p { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1.25rem; background: linear-gradient(to top, #1a1714f2, #1a171480); color: #fff; font-size: .95rem; line-height: 1.5; opacity: 0; transition: opacity .3s ease; }
+        .home-card h3 { margin: 1rem 0 .4rem; font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
+        .home-card:is(:hover, :focus-visible) img { transform: scale(1.06); }
+        .home-card:is(:hover, :focus-visible) p { opacity: 1; }
+        .home-card:is(:hover, :focus-visible) h3 { color: #ba3657; }
+        @media (max-width: 760px) { .home-cards { grid-template-columns: minmax(0, 1fr); max-width: 440px; } }
+        @media (prefers-reduced-motion: reduce) { .home-card-picture img, .home-card-picture p { transition: none; } }
+        .latest-stories { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .home-heading { text-wrap: balance; font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+        .home-more { display: inline-block; margin-top: 1.25rem; font-weight: 700; color: #78425a; text-underline-offset: 4px; cursor: pointer; }
+        .intro { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 2rem 1.5rem 5rem; text-align: center; font-family: 'Fraunces', serif; font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 300; line-height: 1.5; }
+        .intro p { text-wrap: balance; }
+        .intro p + p { margin-top: 1rem; }
+        .hero-content { max-width: 960px !important; }
+        .hero-name.site-title { font-size: clamp(2rem, 4.6vw, 3.6rem); text-wrap: balance; }
+        .hero-tagline { max-width: 560px; }
+        .hero-hello { display: block; margin-bottom: .4em; }
+        .reach { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; }
+        .reach h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; }
+        .reach p { margin-top: .5rem; color: var(--text-mid); text-wrap: balance; }
+        .reach-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
+        .reach-links a { padding: .55rem 1.15rem; border: 1px solid #1a171426; border-radius: 999px; background: #fff; color: var(--text); font-size: .85rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .reach-links a:hover { background: var(--mint); }
+        .ways { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; max-width: 1008px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .way { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 2.25rem; border-radius: 24px; color: var(--text); text-decoration: none; cursor: pointer; }
+        .way-mint { background: var(--mint); }
+        .way-lavender { background: var(--card-03); }
+        .way h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+        .way span { margin-top: auto; padding-top: .5rem; font-weight: 700; }
     </style>
     <link rel="stylesheet" href="/site-shell.css">
     <script defer src="/shared-nav.js"></script>
     <script defer src="/visitor-counter.js"></script>
-    <script defer src="/contact-form.js"></script>
+    <link rel="stylesheet" href="/stories.css">
 </head>
 <body>
 
@@ -814,25 +824,25 @@
     <a href="/" class="nav-name">Tamara Martinović, PhD</a>
     <div class="nav-links">
         <a href="/" class="nav-link active" aria-current="page">Home</a>
-        <a href="/projects.html" class="nav-link">Work</a>
-        <a href="/blogs/blog.html" class="nav-link">About</a>
-        <a href="/cv.html" class="nav-link">CV</a>
+        <a href="/stories" class="nav-link">Stories</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/work-with-me" class="nav-link nav-cta">Work with me</a>
     </div>
     <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
 </nav>
 
     <section class="hero" id="main-content">
         <div class="hero-content">
-            <div class="hero-eyebrow">AI engineer · builder · writer</div>
+            <div class="hero-eyebrow">Builder · writer · teacher</div>
             <h1 class="hero-name site-title">
-                Hi, I&rsquo;m Tamara.<br>I solve problems and build <em>useful things with AI.</em>
+                <span class="hero-hello">Hi, I&rsquo;m Tamara.</span>I used to call it research.<br><em>Now I call it entrepreneurship.</em>
             </h1>
             <p class="hero-tagline">
-                I&rsquo;m an AI engineer, software developer and former scientist based in Croatia. I build software for real businesses and write about the things I&rsquo;m learning along the way.
+                From medicinal chemist to AI engineer. I build products, figure out how to sell them and write about the journey.
             </p>
             <div class="hero-routes">
-                <a href="#contact" class="hero-route hero-route-primary">Work with me</a>
-                <a href="projects.html" class="hero-route hero-route-secondary">See my work</a>
+                <a href="/stories" class="hero-route hero-route-primary">Read my stories</a>
+                <a href="/work-with-me" class="hero-route hero-route-secondary">Work with me</a>
             </div>
         </div>
         <div class="hero-photo">
@@ -867,53 +877,64 @@
         </div>
     </section>
 
-    <section class="paths-section">
-        <h2 class="paths-heading">What are you here for?</h2>
-        <div class="paths-grid">
-            <a class="path-card path-build" href="https://nosastra.co" target="_blank" rel="noopener">
-                <span class="path-label">For businesses</span><h3>Have something in your business that should work better?</h3><p>I build websites, custom tools and practical AI solutions through Nos Astra.</p><span class="path-link">Work with me</span>
-            </a>
-            <a class="path-card path-follow" href="https://x.com/codewithtamara" target="_blank" rel="noopener">
-                <span class="path-label">Building in public</span><h3>Want to follow the chaos?</h3><p>I write about AI, software, client work, learning things late and changing careers.</p><span class="path-link">Find me on X</span>
-            </a>
-        </div>
+    <section class="intro" aria-label="About me">
+        <p>I believe most things in life are experiments.</p>
+        <p>Have a business idea? Test it. Want an opportunity? Ask for it. Curious whether something will work? Find the cheapest way to find out.</p>
+        <p>Sometimes it works.<br>Sometimes it makes for a good story 😉</p>
     </section>
 
-    <section class="training-section" id="ai-training" aria-labelledby="training-heading">
-        <div class="training-inner" data-observe>
-            <div>
-                <p class="training-eyebrow">✦ For companies &amp; professionals</p>
-                <h2 class="training-heading" id="training-heading">AI Workshops <em>&amp; Training</em></h2>
-                <p class="training-intro">I help professionals and teams move beyond basic AI conversations and start using AI to solve real problems in their everyday work. With a PhD in medicinal chemistry, 15 years of scientific research and teaching experience, and a background in AI engineering, I bridge the gap between technology and its practical application.</p>
-                <ul class="training-creds" aria-label="Background">
-                    <li>PhD, medicinal chemistry</li>
-                    <li>15 years research &amp; teaching</li>
-                    <li>AI engineering</li>
-                </ul>
-            </div>
-            <div class="training-offer">
-                <ul class="training-list">
-                    <li>Practical AI training for companies and professionals</li>
-                    <li>AI applications in science, research and engineering</li>
-                    <li>AI agents and business workflow automation</li>
-                    <li>Customised workshops tailored to your team&rsquo;s needs and experience</li>
-                </ul>
-                <a href="#contact" class="training-cta" data-prefill="I'd like to discuss an AI workshop for my team.">Discuss a workshop →</a>
-            </div>
-        </div>
+    <section class="latest-stories" aria-labelledby="latest-heading">
+        <h2 class="home-heading" id="latest-heading">Latest stories</h2>
+        <ul class="home-cards">
+            <!-- latest:start -->
+            <li>
+                <a class="home-card" href="/stories/maybe-i-should-start-selling-fog">
+                    <div class="home-card-picture">
+                        <img src="/images/stories/1-X6M6cbMS_M-8pj0p4INEuw.webp" alt="" loading="lazy">
+                        <p>What starting my own business has taught me about the difference between creating value and selling the perception of it.</p>
+                    </div>
+                    <h3>Maybe I Should Start Selling Fog</h3>
+                    <p class="story-meta"><time datetime="2026-12-19">19 December 2026</time> · 3 min read</p>
+                </a>
+            </li>
+            <li>
+                <a class="home-card" href="/stories/im-an-ai-engineer-and-i-ve-decided-to-stop-trying-to-sell-ai">
+                    <div class="home-card-picture">
+                        <img src="/images/stories/1-IY0hSKxPEcsNUaDq0mq2hw.webp" alt="" loading="lazy">
+                        <p>What starting my own business taught me about the difference between technology and opportunity.</p>
+                    </div>
+                    <h3>I’m an AI engineer, and I’ve decided to stop trying to sell AI</h3>
+                    <p class="story-meta"><time datetime="2026-12-13">13 December 2026</time> · 3 min read</p>
+                </a>
+            </li>
+            <li>
+                <a class="home-card" href="/stories/from-washing-dishes-to-running-my-own-company">
+                    <div class="home-card-picture">
+                        <img src="/images/stories/1-vTfNrn76puVGnDBhQmo-AQ.webp" alt="" loading="lazy">
+                        <p>By the age of 19, I had already failed at three different jobs.</p>
+                    </div>
+                    <h3>From washing dishes to running my own company</h3>
+                    <p class="story-meta"><time datetime="2026-12-10">10 December 2026</time> · 5 min read</p>
+                </a>
+            </li>
+            <!-- latest:end -->
+        </ul>
+        <a class="home-more" href="/stories">Read all stories →</a>
     </section>
 
-    <section class="about-teaser">
-        <div class="about-inner" data-observe>
-            <div>
-                <p class="about-eyebrow">✦ My story</p>
-                <h2 class="about-heading">From lab coats to <em>LLMs</em></h2>
-                <p class="about-body">I spent a decade doing biomedical research: pipettes, mass spectrometers, and a PhD that taught me how to untangle extraordinarily complex systems. Then AI happened, and I realised I could apply the exact same obsessive curiosity to something that ships. I've never looked back. I build AI systems the way I used to run experiments: methodically, relentlessly, and with an embarrassing amount of enthusiasm.</p>
-                <a href="blogs/blog.html" class="about-link">Read my full story →</a>
-            </div>
-            <div class="about-quote">"100% obsessed"</div>
-        </div>
+    <section class="ways" id="talk" aria-label="Ways to work with me">
+        <a class="way way-mint" href="/work-with-me#consultation">
+            <h2>Build something of your own with AI.</h2>
+            <p>Get personalized guidance on turning your skills and ideas into something people will pay for.</p>
+            <span>Explore consultations →</span>
+        </a>
+        <a class="way way-lavender" href="/work-with-me#development">
+            <h2>Want to put AI to work in your business?</h2>
+            <p>I help small businesses automate repetitive tasks, integrate AI into existing workflows and build custom software tailored to their needs.</p>
+            <span>Explore solutions →</span>
+        </a>
     </section>
+
 
     <section class="stack-section" hidden>
         <div class="section-header">
@@ -978,37 +999,13 @@
         </div>
     </section>
 
-    <section class="contact" id="contact">
-        <div class="contact-blobs" aria-hidden="true">
-            <div class="contact-blob contact-blob-1"></div>
-            <div class="contact-blob contact-blob-2"></div>
-        </div>
-        <h2 class="contact-heading">Want to do something<br><span>together?</span></h2>
-        <p class="contact-subtitle">Want to talk about software, AI, collaboration or something strange? Send me a message.</p>
-
-        <form class="contact-form" action="/api/contact" method="POST">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-            <div class="form-row">
-                <label for="contact-name" class="sr-only">Your name</label>
-                <input type="text" id="contact-name" name="name" placeholder="Your name" required>
-                <label for="contact-email" class="sr-only">Email</label>
-                <input type="email" id="contact-email" name="email" placeholder="Email" required>
-            </div>
-            <label for="contact-business" class="sr-only">What's your business?</label>
-            <input type="text" id="contact-business" name="business" placeholder="What's your business?" required>
-            <label for="contact-message" class="sr-only">What are you hoping AI could help with?</label>
-            <textarea id="contact-message" name="message" placeholder="What are you hoping AI could help with?" rows="4" required></textarea>
-
-            <button type="submit" class="form-submit">Send it →</button>
-            <p class="form-status" role="status"></p>
-        </form>
-
-        <p class="contact-or">Or you'd just like to chat because you think I rock? <span class="contact-or-wink">😉</span></p>
-        <div class="contact-links">
-            <a href="mailto:codewithtamara@gmail.com" class="contact-link link-email">Email me</a>
-            <a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener" class="contact-link link-linkedin">LinkedIn</a>
-            <a href="https://x.com/codewithtamara" target="_blank" rel="noopener" class="contact-link link-x">X</a>
+    <section class="reach" id="contact" aria-labelledby="reach-heading">
+        <h2 id="reach-heading">Have something else in mind?</h2>
+        <p>For collaborations, speaking opportunities, software development or simply saying hello, feel free to reach out.</p>
+        <div class="reach-links">
+            <a href="mailto:codewithtamara@gmail.com">Email me</a>
+            <a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X</a>
         </div>
     </section>
 
@@ -1018,11 +1015,11 @@
             <div class="site-footer-brand">
                 <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
                 <p>AI engineering and software development.</p>
-                <a class="site-footer-email" href="mailto:tamara@nosastra.co">tamara@nosastra.co</a>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
             </div>
             <section class="site-footer-column" aria-labelledby="footer-explore">
                 <h2 id="footer-explore">Explore</h2>
-                <ul><li><a href="/">Home</a></li><li><a href="/projects.html">Work</a></li><li><a href="/blogs/blog.html">About</a></li><li><a href="/cv.html">CV</a></li></ul>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
             </section>
             <section class="site-footer-column" aria-labelledby="footer-connect">
                 <h2 id="footer-connect">Connect</h2>
@@ -1030,13 +1027,12 @@
                     <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
                     <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="https://nosastra.co" target="_blank" rel="noopener">Nos Astra</a></li>
                 </ul>
             </section>
         </div>
         <div class="site-footer-bottom">
             <p>© 2025 Tamara Martinović</p>
-            <div class="site-footer-meta"><span>Based in Croatia</span></div>
+            <div class="site-footer-meta"><span>Based in Croatia</span><a class="site-footer-legal" href="/legal">Legal</a></div>
         </div>
     </div>
 </footer>
