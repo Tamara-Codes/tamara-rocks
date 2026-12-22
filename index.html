@@ -804,6 +804,11 @@
         .way-lavender { background: var(--card-03); }
         .way h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
         .way span { margin-top: auto; padding-top: .5rem; font-weight: 700; }
+        .built-text { color: var(--text-mid); font-size: .95rem; }
+        .built-phone { padding: 1.25rem 3rem 0; background: var(--mint); }
+        .built-phone img { object-position: top; border-radius: 18px 18px 0 0; }
+        /* The middle of the diary screen: the entry form, without the client's list of sites. */
+        .built-diary img { object-position: 50% 52%; }
     </style>
     <link rel="stylesheet" href="/site-shell.css">
     <script defer src="/shared-nav.js"></script>
@@ -922,6 +927,33 @@
         <a class="home-more" href="/stories">Read all stories →</a>
     </section>
 
+    <section class="latest-stories built" aria-labelledby="built-heading">
+        <h2 class="home-heading" id="built-heading">Things I&rsquo;ve built</h2>
+        <ul class="home-cards">
+            <li>
+                <a class="home-card" href="/welcome-book.html">
+                    <div class="home-card-picture built-phone built-mint"><img src="/images/welcome-book-phone.png" alt="" loading="lazy"></div>
+                    <h3>WelcomeBook</h3>
+                    <p class="built-text">A digital guest guide born from my mother-in-law answering the same questions every summer.</p>
+                </a>
+            </li>
+            <li>
+                <a class="home-card" href="/advent-calendar.html">
+                    <div class="home-card-picture "><img src="/images/advent-calendar.jpg" alt="" loading="lazy"></div>
+                    <h3>Interactive Marketing Calendars</h3>
+                    <p class="built-text">A way for online shops to give customers a reason to return every day.</p>
+                </a>
+            </li>
+            <li>
+                <a class="home-card" href="/ehi-babic.html">
+                    <div class="home-card-picture built-diary"><img src="/images/ehi-work-diary.png" alt="" loading="lazy"></div>
+                    <h3>Construction Site Diary</h3>
+                    <p class="built-text">A custom application that helps a construction business document daily progress.</p>
+                </a>
+            </li>
+        </ul>
+        <a class="home-more" href="/projects.html">Explore all projects →</a>
+    </section>
     <section class="ways" id="talk" aria-label="Ways to work with me">
         <a class="way way-mint" href="/work-with-me#consultation">
             <h2>Build something of your own with AI.</h2>
