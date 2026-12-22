@@ -27,3 +27,8 @@ test('serves Medium pictures from the site', () => {
   assert.match(story.content, /^<figure><img src="\/images\/stories\/1-ab_C-d\.webp" alt="" loading="lazy"><figcaption>Me &amp; fog<\/figcaption><\/figure>/);
   assert.equal(story.content.includes('medium.com'), false);
 });
+
+test('nothing in stories/ can take over the /stories page', () => {
+  const files = require('node:fs').readdirSync(require('node:path').join(__dirname, '..', 'stories'));
+  assert.deepEqual(files.filter(file => /^index\./i.test(file)), []);
+});

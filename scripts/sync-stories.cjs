@@ -180,7 +180,8 @@ function fill(file, name, content) {
 
 function write(stories) {
   const folder = path.join(root, 'stories');
-  const indexFile = path.join(folder, 'index.json');
+  // Not inside stories/: Vercel would serve an index file there as the /stories page itself.
+  const indexFile = path.join(root, 'scripts', 'stories-data.json');
   fs.mkdirSync(folder, { recursive: true });
   const known = new Map((fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : [])
     .map(story => [story.slug, story]));
