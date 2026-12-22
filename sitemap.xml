@@ -50,6 +50,11 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.tamara.rocks/work-with-me</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- stories:start -->
   <url>
     <loc>https://www.tamara.rocks/stories/maybe-i-should-start-selling-fog</loc>

@@ -17,6 +17,10 @@
       "destination": "/legal.html"
     },
     {
+      "source": "/work-with-me",
+      "destination": "/work-with-me.html"
+    },
+    {
       "source": "/work",
       "destination": "/projects.html"
     }

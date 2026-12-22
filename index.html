@@ -782,24 +782,32 @@
         .home-card:is(:hover, :focus-visible) h3 { color: #ba3657; }
         @media (max-width: 760px) { .home-cards { grid-template-columns: minmax(0, 1fr); max-width: 440px; } }
         @media (prefers-reduced-motion: reduce) { .home-card-picture img, .home-card-picture p { transition: none; } }
-        .latest-stories, .talk { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .latest-stories { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 1.5rem 5rem; }
         .home-heading { text-wrap: balance; font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
         .home-more { display: inline-block; margin-top: 1.25rem; font-weight: 700; color: #78425a; text-underline-offset: 4px; cursor: pointer; }
-        .talk { max-width: 808px; }
-        .talk::before { content: ''; position: absolute; inset: 0 1.5rem 5rem; z-index: -1; border-radius: 24px; background: var(--mint); }
-        .talk { padding: 3rem 4rem 8rem; text-align: center; }
-        .talk p { max-width: 520px; margin: 1rem auto 0; }
-        .talk .talk-eyebrow { margin: 0 auto .75rem; font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-        .talk .hero-route { margin-top: 1.75rem; }
-        @media (max-width: 640px) { .talk { padding: 2rem 2rem 7rem; } .talk::before { inset: 0 1rem 5rem; } }
         .intro { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 2rem 1.5rem 5rem; text-align: center; font-family: 'Fraunces', serif; font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 300; line-height: 1.5; }
         .intro p { text-wrap: balance; }
         .intro p + p { margin-top: 1rem; }
+        .hero-content { max-width: 960px !important; }
+        .hero-name.site-title { font-size: clamp(2rem, 4.6vw, 3.6rem); text-wrap: balance; }
+        .hero-tagline { max-width: 560px; }
+        .hero-hello { display: block; margin-bottom: .4em; }
+        .reach { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; }
+        .reach h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; }
+        .reach p { margin-top: .5rem; color: var(--text-mid); text-wrap: balance; }
+        .reach-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
+        .reach-links a { padding: .55rem 1.15rem; border: 1px solid #1a171426; border-radius: 999px; background: #fff; color: var(--text); font-size: .85rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .reach-links a:hover { background: var(--mint); }
+        .ways { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; max-width: 1008px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .way { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 2.25rem; border-radius: 24px; color: var(--text); text-decoration: none; cursor: pointer; }
+        .way-mint { background: var(--mint); }
+        .way-lavender { background: var(--card-03); }
+        .way h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+        .way span { margin-top: auto; padding-top: .5rem; font-weight: 700; }
     </style>
     <link rel="stylesheet" href="/site-shell.css">
     <script defer src="/shared-nav.js"></script>
     <script defer src="/visitor-counter.js"></script>
-    <script defer src="/contact-form.js"></script>
     <link rel="stylesheet" href="/stories.css">
 </head>
 <body>
@@ -817,8 +825,8 @@
     <div class="nav-links">
         <a href="/" class="nav-link active" aria-current="page">Home</a>
         <a href="/stories" class="nav-link">Stories</a>
-        <a href="/projects.html" class="nav-link">Work</a>
-        <a href="/cv.html" class="nav-link">CV</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/work-with-me" class="nav-link nav-cta">Work with me</a>
     </div>
     <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
 </nav>
@@ -827,14 +835,14 @@
         <div class="hero-content">
             <div class="hero-eyebrow">Builder · writer · teacher</div>
             <h1 class="hero-name site-title">
-                Hi, I&rsquo;m Tamara.<br>I&rsquo;m building products with AI and <em>telling the story as I go.</em>
+                <span class="hero-hello">Hi, I&rsquo;m Tamara.</span>I used to call it research.<br><em>Now I call it entrepreneurship.</em>
             </h1>
             <p class="hero-tagline">
-                I&rsquo;m an AI engineer and former scientist based in Croatia. Here you&rsquo;ll find what I&rsquo;m building, and the personal side of building it.
+                From medicinal chemist to AI engineer. I build products, figure out how to sell them and write about the journey.
             </p>
             <div class="hero-routes">
                 <a href="/stories" class="hero-route hero-route-primary">Read my stories</a>
-                <a href="#talk" class="hero-route hero-route-secondary">Talk with me</a>
+                <a href="/work-with-me" class="hero-route hero-route-secondary">Work with me</a>
             </div>
         </div>
         <div class="hero-photo">
@@ -870,8 +878,9 @@
     </section>
 
     <section class="intro" aria-label="About me">
-        <p>I didn&rsquo;t plan any of this. I spent a decade in research, changed careers at 35 and opened my own company at 40.</p>
-        <p>Now I build products with AI, and I write down what happens along the way: what works, what flops and what I&rsquo;m still figuring out.</p>
+        <p>I believe most things in life are experiments.</p>
+        <p>Have a business idea? Test it. Want an opportunity? Ask for it. Curious whether something will work? Find the cheapest way to find out.</p>
+        <p>Sometimes it works.<br>Sometimes it makes for a good story 😉</p>
     </section>
 
     <section class="latest-stories" aria-labelledby="latest-heading">
@@ -910,14 +919,20 @@
             </li>
             <!-- latest:end -->
         </ul>
-        <a class="home-more" href="/stories">All stories →</a>
+        <a class="home-more" href="/stories">Read all stories →</a>
     </section>
 
-    <section class="talk" id="talk" aria-labelledby="talk-heading">
-        <p class="talk-eyebrow">✦ One-on-one</p>
-        <h2 class="home-heading" id="talk-heading">Want to earn a side income from home, using AI?</h2>
-        <p>Let&rsquo;s talk it through, just the two of us. Bring what you know and what you enjoy, and we&rsquo;ll work out what you could offer and how AI can help you build it.</p>
-        <a class="hero-route hero-route-primary" href="#contact">Talk with me</a>
+    <section class="ways" id="talk" aria-label="Ways to work with me">
+        <a class="way way-mint" href="/work-with-me#consultation">
+            <h2>Build something of your own with AI.</h2>
+            <p>Get personalized guidance on turning your skills and ideas into something people will pay for.</p>
+            <span>Explore consultations →</span>
+        </a>
+        <a class="way way-lavender" href="/work-with-me#development">
+            <h2>Want to put AI to work in your business?</h2>
+            <p>I help small businesses automate repetitive tasks, integrate AI into existing workflows and build custom software tailored to their needs.</p>
+            <span>Explore solutions →</span>
+        </a>
     </section>
 
 
@@ -984,37 +999,13 @@
         </div>
     </section>
 
-    <section class="contact" id="contact">
-        <div class="contact-blobs" aria-hidden="true">
-            <div class="contact-blob contact-blob-1"></div>
-            <div class="contact-blob contact-blob-2"></div>
-        </div>
-        <h2 class="contact-heading">Want to do something<br><span>together?</span></h2>
-        <p class="contact-subtitle">Want to talk about software, AI, collaboration or something strange? Send me a message.</p>
-
-        <form class="contact-form" action="/api/contact" method="POST">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-            <div class="form-row">
-                <label for="contact-name" class="sr-only">Your name</label>
-                <input type="text" id="contact-name" name="name" placeholder="Your name" required>
-                <label for="contact-email" class="sr-only">Email</label>
-                <input type="email" id="contact-email" name="email" placeholder="Email" required>
-            </div>
-            <label for="contact-business" class="sr-only">What do you do?</label>
-            <input type="text" id="contact-business" name="business" placeholder="What do you do?" required>
-            <label for="contact-message" class="sr-only">What are you hoping AI could help with?</label>
-            <textarea id="contact-message" name="message" placeholder="What are you hoping AI could help with?" rows="4" required></textarea>
-
-            <button type="submit" class="form-submit">Send it →</button>
-            <p class="form-status" role="status"></p>
-        </form>
-
-        <p class="contact-or">Or you'd just like to chat because you think I rock? <span class="contact-or-wink">😉</span></p>
-        <div class="contact-links">
-            <a href="mailto:codewithtamara@gmail.com" class="contact-link link-email">Email me</a>
-            <a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener" class="contact-link link-linkedin">LinkedIn</a>
-            <a href="https://x.com/codewithtamara" target="_blank" rel="noopener" class="contact-link link-x">X</a>
+    <section class="reach" id="contact" aria-labelledby="reach-heading">
+        <h2 id="reach-heading">Have something else in mind?</h2>
+        <p>For collaborations, speaking opportunities, software development or simply saying hello, feel free to reach out.</p>
+        <div class="reach-links">
+            <a href="mailto:codewithtamara@gmail.com">Email me</a>
+            <a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X</a>
         </div>
     </section>
 
@@ -1024,11 +1015,11 @@
             <div class="site-footer-brand">
                 <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
                 <p>AI engineering and software development.</p>
-                <a class="site-footer-email" href="mailto:tamara@nosastra.co">tamara@nosastra.co</a>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
             </div>
             <section class="site-footer-column" aria-labelledby="footer-explore">
                 <h2 id="footer-explore">Explore</h2>
-                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Work</a></li><li><a href="/cv.html">CV</a></li></ul>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
             </section>
             <section class="site-footer-column" aria-labelledby="footer-connect">
                 <h2 id="footer-connect">Connect</h2>
