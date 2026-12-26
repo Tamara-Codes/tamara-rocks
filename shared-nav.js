@@ -6,6 +6,7 @@
     const pages = [
         ['home', 'Home', '/'], ['stories', 'Stories', '/stories'],
         ['work', 'Projects', '/projects.html'],
+        ['tools', 'Tools', '/tools'],
         ['offer', 'Work with me', '/work-with-me'], ['cv', 'CV', '/cv.html'],
     ];
 

@@ -55,6 +55,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.tamara.rocks/tools</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- stories:start -->
   <url>
     <loc>https://www.tamara.rocks/stories/maybe-i-should-start-selling-fog</loc>

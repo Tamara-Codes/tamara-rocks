@@ -167,3 +167,7 @@ body.site-game { padding: 0; }
 }
 .way:active { transform: translateY(9px); box-shadow: 0 0 0 var(--edge), 0 1px 3px rgba(26, 23, 20, .14); }
 @media (prefers-reduced-motion: reduce) { .way { transition: none; } }
+
+/* Five menu items: let them wrap rather than run off a narrow phone */
+@media (max-width: 640px) { .site-header .nav-links { flex-wrap: wrap; row-gap: .35rem; } }
+@media (max-width: 380px) { .site-header .nav-links { column-gap: .25rem; } .site-header .nav-link { font-size: .8125rem; } .site-header .nav-link.nav-cta { padding: 0 .6rem; font-size: .8125rem; } }
