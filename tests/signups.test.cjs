@@ -46,7 +46,7 @@ async function open(method, url) {
   await subscription({ method, url }, res);
   return res;
 }
-const rate = (hits = 1) => [[], [], [{ hits }]]; // two cleanups, then the counter
+const rate = (hits = 1) => [[], [{ hits }]]; // cleanup, then the counter
 
 test('rejects a bad address, list or method without touching the database', async () => {
   assert.equal((await post({ list: 'newsletter', email: 'nope' })).statusCode, 400);
@@ -62,22 +62,22 @@ test('a filled hidden field is accepted and ignored', async () => {
   assert.equal(queries.length + sent.length, 0);
 });
 
-test('newsletter signup is pending and emails a confirmation link', async () => {
+test('newsletter signup is active at once and gets a welcome email', async () => {
   answers = [...rate(), [], [{ id: ID }]];
   const res = await post({ list: 'newsletter', email: ' A@B.co ', source: 'homepage' });
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(queries[3].values, ['newsletter', 'a@b.co', 'homepage']);
+  assert.deepEqual(queries[2].values, ['newsletter', 'a@b.co', 'homepage']);
+  assert.match(queries[2].text, /'active'/);
   assert.equal(sent.length, 1);
-  assert.match(sent[0].body.text, /action=confirm/);
+  assert.doesNotMatch(sent[0].body.text, /action=confirm/);
   assert.match(sent[0].body.headers['List-Unsubscribe'], /action=unsubscribe/);
 });
 
-test('waitlist signup is separate and also waits for confirmation', async () => {
+test('waitlist signup is kept separate', async () => {
   answers = [...rate(), [], [{ id: ID }]];
   await post({ list: 'book', email: 'a@b.co', source: 'book-page' });
-  assert.deepEqual(queries[3].values, ['book', 'a@b.co', 'book-page']);
-  assert.match(queries[3].text, /'pending'/);
-  assert.match(sent[0].body.text, /action=confirm/);
+  assert.deepEqual(queries[2].values, ['book', 'a@b.co', 'book-page']);
+  assert.match(sent[0].body.text, /does not subscribe you to my newsletter/);
 });
 
 test('a duplicate sends nothing', async () => {
@@ -116,10 +116,10 @@ test('too many attempts are refused', async () => {
   assert.equal(sent.length, 0);
 });
 
-test('a failed confirmation email is reported and can be retried', async () => {
+test('a failed welcome email keeps the signup and can be sent next time', async () => {
   answers = [...rate(), [], [{ id: ID }]];
   global.fetch = async () => new Response('down', { status: 500 });
-  assert.equal((await post({ list: 'newsletter', email: 'a@b.co' })).statusCode, 502);
+  assert.equal((await post({ list: 'newsletter', email: 'a@b.co' })).statusCode, 200);
   assert.match(queries.at(-1).text, /last_email_at = NULL/);
 });
 
@@ -140,7 +140,7 @@ test('opening an email link changes nothing, pressing the button does', async ()
 
 test('a link cannot be forged or reused for another action', async () => {
   const good = signups.link('unsubscribe', ID);
-  for (const bad of [good.replace(/sig=.*/, 'sig=x'), good.replace('action=unsubscribe', 'action=confirm')]) {
+  for (const bad of [good.replace(/sig=.*/, 'sig=x'), good.replace(ID, ID.replace('1', '9'))]) {
     const url = new URL(bad);
     assert.equal((await open('POST', url.pathname + url.search)).statusCode, 400);
   }

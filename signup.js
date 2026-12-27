@@ -33,6 +33,7 @@
                     form.widget = window.turnstile.render(box, {
                         sitekey: sitekey,
                         appearance: 'interaction-only',
+                        theme: 'light',
                         callback: function () { resolve(); },
                         'error-callback': function () { reject(new Error('The bot check could not load. Please refresh the page.')); },
                         'expired-callback': function () { renewBotCheck(form); }

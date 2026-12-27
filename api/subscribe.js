@@ -5,8 +5,8 @@ const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const LIMIT = 5; // requests per visitor in ten minutes
 
 const MESSAGES = {
-  newsletter: 'Almost there. If you’re not already subscribed, check your inbox to confirm.',
-  book: 'Almost there. If you’re not already on the waitlist, check your inbox to confirm.'
+  newsletter: 'You’re subscribed. Welcome to The Luck Experiment.',
+  book: 'You’re on the book waitlist. I’ll email you when there’s news.'
 };
 
 // The bot check is on once both keys are set.
@@ -62,8 +62,6 @@ module.exports = async function subscribe(req, res) {
     const sql = signups.database();
     // Only a keyed hash of the address is kept, and only for a day.
     await sql`DELETE FROM signup_rate_limits WHERE window_start < now() - interval '1 day'`;
-    // Signups nobody confirmed are not kept.
-    await sql`DELETE FROM email_signups WHERE status = 'pending' AND consent_at < now() - interval '7 days'`;
     const [rate] = await sql`
       INSERT INTO signup_rate_limits (bucket) VALUES (${signups.hmac(`ip.${ip}`)})
       ON CONFLICT (bucket) DO UPDATE SET
@@ -75,29 +73,29 @@ module.exports = async function subscribe(req, res) {
       return reply(429, 'Too many attempts. Please try again in a few minutes.');
     }
 
-    // Both lists wait for a click in the inbox. One row per list and address. Only someone who had left is reset.
+    // One row per list and address. Only someone who is not on the list is reset.
     await sql`
-      INSERT INTO email_signups (list, email, status, source)
-      VALUES (${list}, ${email}, 'pending', ${source})
+      INSERT INTO email_signups (list, email, status, source, subscribed_at)
+      VALUES (${list}, ${email}, 'active', ${source}, now())
       ON CONFLICT (list, email) DO UPDATE SET
-        status = EXCLUDED.status, source = EXCLUDED.source, subscribed_at = EXCLUDED.subscribed_at,
+        status = 'active', source = EXCLUDED.source, subscribed_at = now(),
         consent_at = now(), unsubscribed_at = NULL, last_email_at = NULL
-      WHERE email_signups.status = 'unsubscribed'`;
+      WHERE email_signups.status <> 'active'`;
 
-    // Claims the right to send one email, so repeated or simultaneous submissions send nothing more.
+    // Claims the right to send the welcome email, so repeated or simultaneous submissions send nothing more.
     const [claim] = await sql`
       UPDATE email_signups SET last_email_at = now()
-      WHERE list = ${list} AND email = ${email} AND status = 'pending'
-        AND (last_email_at IS NULL OR last_email_at < now() - interval '10 minutes')
+      WHERE list = ${list} AND email = ${email} AND status = 'active' AND last_email_at IS NULL
       RETURNING id`;
     if (!claim) return reply(200, MESSAGES[list]);
 
+    await signups.syncSegment(list, email, true);
     try {
       await signups.sendEmail(emailFor(list, email, claim.id));
     } catch (error) {
+      // The signup is saved, so only the next attempt's email is affected.
       console.error('Signup email failed:', error.message);
       await sql`UPDATE email_signups SET last_email_at = NULL WHERE id = ${claim.id}`;
-      return reply(502, 'The confirmation email could not be sent. Please try again.');
     }
     return reply(200, MESSAGES[list]);
   } catch (error) {
@@ -111,13 +109,13 @@ function emailFor(list, email, id) {
   if (list === 'newsletter') {
     return {
       to: email, unsubscribe,
-      subject: 'Confirm your subscription to The Luck Experiment',
-      text: `Hi,\n\nPlease confirm that you want The Luck Experiment, my newsletter about building and selling products with AI:\n${signups.link('confirm', id)}\n\nIf you didn’t ask for this, ignore this email and you won’t hear from me.\n\nTamara\n\nUnsubscribe: ${unsubscribe}`
+      subject: 'Welcome to The Luck Experiment',
+      text: `Hi,\n\nYou’re subscribed to The Luck Experiment, my weekly newsletter about building and selling products with AI. The next edition will land in your inbox.\n\nTamara\n\nDidn’t sign up, or changed your mind? Unsubscribe: ${unsubscribe}`
     };
   }
   return {
     to: email, unsubscribe,
-    subject: 'Confirm your place on the waitlist for The Science of Getting Lucky',
-    text: `Hi,\n\nPlease confirm that you want to be on the waitlist for my book, The Science of Getting Lucky:\n${signups.link('confirm', id)}\n\nThis does not subscribe you to my newsletter. If you didn’t ask for this, ignore this email and you won’t hear from me.\n\nTamara\n\nLeave the waitlist: ${unsubscribe}`
+    subject: 'You’re on the waitlist for The Science of Getting Lucky',
+    text: `Hi,\n\nYou’re on the waitlist for my book, The Science of Getting Lucky. I’ll email you when there is news about it.\n\nThis does not subscribe you to my newsletter.\n\nTamara\n\nDidn’t sign up, or changed your mind? Leave the waitlist: ${unsubscribe}`
   };
 }

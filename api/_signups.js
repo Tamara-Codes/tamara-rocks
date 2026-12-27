@@ -54,8 +54,6 @@ async function syncSegment(list, email, active) {
     if (!active) return await resend('DELETE', `${contact}/segments/${segment}`);
     // Creating fails when the contact already exists, so the next two calls cover that case.
     await resend('POST', '/contacts', { email, segments: [{ id: segment }] }).catch(() => {});
-    // The signup was confirmed from the inbox, so it may undo an earlier Resend unsubscribe.
-    await resend('PATCH', contact, { unsubscribed: false });
     await resend('POST', `${contact}/segments/${segment}`);
   } catch (error) {
     console.error(`Resend segment sync failed (${list}):`, error.message);
