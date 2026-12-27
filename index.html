@@ -825,6 +825,8 @@
         }
         /* Testimonials: small centred quotes on wide lines. */
         .testimonials .home-heading { text-align: center; }
+        /* One generous gap between the home page sections. */
+        .intro, .latest-stories, .latest-stories.testimonials, .latest-stories.built, div.signup-band, .ways { padding-bottom: clamp(5rem, 11vw, 8rem); }
         .quote-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 2rem; text-align: center; }
         .quote::before { content: '\201C'; display: block; height: 1.5rem; font-family: 'Fraunces', serif; font-size: 3.5rem; line-height: 1; color: var(--mint-deep); }
         .quote:nth-child(2)::before { color: var(--lavender-deep); }
@@ -858,6 +860,7 @@
         <a href="/stories" class="nav-link">Stories</a>
         <a href="/projects.html" class="nav-link">Projects</a>
         <a href="/tools" class="nav-link">Tools</a>
+        <a href="/book" class="nav-link">Book</a>
         <a href="/newsletter" class="nav-link">Newsletter</a>
         <a href="/work-with-me" class="nav-link nav-cta">Work with me</a>
     </div>
@@ -955,7 +958,7 @@
         <a class="home-more" href="/stories">Read all stories →</a>
     </section>
 
-    <div class="signup-band">
+    <div class="signup-band home-pair">
     <section class="signup" aria-labelledby="newsletter-heading">
         <h2 id="newsletter-heading">The Luck Experiment</h2>
         <p class="signup-subtitle">Building products. Finding customers. Making mistakes.</p>
@@ -971,6 +974,14 @@
         </form>
         <p class="signup-note">Free to read. Unsubscribe anytime. <a href="/legal#privacy">Privacy</a></p>
     </section>
+        <a class="book-teaser" href="/book">
+            <span class="hardcover hardcover-small"><span class="hardcover-book"><span class="hardcover-pages"></span><span class="hardcover-front"><img src="/images/book-cover.webp" alt="Cover of The Science of Getting Lucky" width="120" height="180" loading="lazy"></span></span></span>
+            <div>
+                <h2>The Science of Getting Lucky</h2>
+                <p>My book in progress, on creating your own luck.</p>
+                <span>About the book →</span>
+            </div>
+        </a>
     </div>
 
     <section class="ways" id="talk" aria-label="Ways to work with me">
@@ -1129,7 +1140,7 @@
             </div>
             <section class="site-footer-column" aria-labelledby="footer-explore">
                 <h2 id="footer-explore">Explore</h2>
-                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/newsletter">Newsletter</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/book">Book</a></li><li><a href="/newsletter">Newsletter</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
             </section>
             <section class="site-footer-column" aria-labelledby="footer-connect">
                 <h2 id="footer-connect">Connect</h2>

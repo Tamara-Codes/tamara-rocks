@@ -47,7 +47,33 @@
 
     <main id="main-content" class="offer">
         <section class="book-hero">
-            <img class="book-cover" src="/images/book-cover.webp" alt="Book cover: The Science of Getting Lucky. A four-leaf clover in a laboratory flask." width="1024" height="1536">
+            <div class="book-display">
+                <div class="hardcover hardcover-openable">
+                    <div class="hardcover-book">
+                        <span class="hardcover-pages"></span>
+                        <div class="page page-right">
+                            <div class="page-paper">
+                                <h2>Introduction</h2>
+                                <p>If you bought this book hoping to improve your sex life, I have some unfortunate news.</p>
+                                <p>I&rsquo;m a medicinal chemist turned software engineer turned entrepreneur.</p>
+                                <p>The kind of getting lucky we&rsquo;re going to discuss involves considerably more rejection, although I suppose there are some similarities.</p>
+                                <span class="page-number">1</span>
+                            </div>
+                        </div>
+                        <div class="hardcover-cover">
+                            <span class="hardcover-front"><img class="book-cover" src="/images/book-cover.webp" alt="Book cover: The Science of Getting Lucky. A four-leaf clover in a laboratory flask." width="1024" height="1536"></span>
+                            <div class="page page-left">
+                                <div class="page-paper">
+                                    <p class="page-dedication">To everyone who ever told me how lucky I was.</p>
+                                    <svg class="page-clover" viewBox="-13 -13 26 27" aria-hidden="true"><g fill="currentColor"><path id="leaf" d="M0-1.2C-2-3-5.5-5.5-4.8-8.6C-4.2-11-1-11 0-8.8C1-11 4.2-11 4.8-8.6C5.5-5.5 2-3 0-1.2Z"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/></g><path d="M.5.5C1.500 6 3 10 6.500 12.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>
+                                    <p class="page-closing">This book is about everything you didn&rsquo;t see.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="book-toggle" type="button" aria-expanded="false">Open the book</button>
+            </div>
             <div>
                 <p class="book-status">Coming soon</p>
                 <h1 class="site-title">The Science of Getting <em>Lucky</em></h1>
@@ -130,6 +156,7 @@
 
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/signup.js"></script>
+    <script defer src="/book.js"></script>
     <script defer src="/site-events.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
