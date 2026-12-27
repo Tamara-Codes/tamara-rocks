@@ -6,7 +6,8 @@
 
     // Which button, client or story is part of the event name, so the events list shows it.
     var buttons = [
-        ['.hero-route-secondary', 'Home: top Work with me button'],
+        ['.hero-route-primary', 'Home: top Work with me button'],
+        ['.hero-route-secondary', 'Home: top book waitlist button'],
         ['.way-mint', 'Home: consultations card'],
         ['.way-lavender', 'Home: business card'],
         ['.offer-choice-session', 'Work with me: consultation card'],
