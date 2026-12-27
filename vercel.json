@@ -33,6 +33,14 @@
       "destination": "/for-business.html"
     },
     {
+      "source": "/book",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/newsletter",
+      "destination": "/newsletter.html"
+    },
+    {
       "source": "/work",
       "destination": "/projects.html"
     }

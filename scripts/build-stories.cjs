@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { header, footer } = require('../shared-nav.js');
+const { newsletter } = require('./signup-markup.cjs');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://www.tamara.rocks';
@@ -34,6 +35,7 @@ function storyPage(story) {
     <meta name="twitter:creator" content="@codewithtamara">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/stories.css">
+    <link rel="stylesheet" href="/signup.css">
     <link rel="stylesheet" href="/site-shell.css">
     <script defer src="/shared-nav.js"></script>
     <script defer src="/visitor-counter.js"></script>
@@ -54,10 +56,12 @@ ${story.content.trim()}
             </div>
             <a class="stories-back" href="/stories">← All stories</a>
         </article>
+    ${newsletter(`article:${story.slug}`)}
     </main>
 
     ${footer()}
 
+    <script defer src="/signup.js"></script>
     <script defer src="/site-events.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>

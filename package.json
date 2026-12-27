@@ -6,7 +6,7 @@
     "@neondatabase/serverless": "^1.1.0"
   },
   "scripts": {
-    "test": "node --test tests/visitor-count.test.cjs tests/contact.test.cjs tests/stories.test.cjs",
+    "test": "node --test tests/visitor-count.test.cjs tests/contact.test.cjs tests/stories.test.cjs tests/signups.test.cjs",
     "tools": "node scripts/build-tools.cjs",
     "dev": "node scripts/local-preview.cjs"
   }

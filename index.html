@@ -835,6 +835,7 @@
         .client-service { font-size: .8rem; font-weight: 700; color: var(--text-mid); text-underline-offset: 4px; }
         .client-service:hover { color: #ba3657; }
     </style>
+    <link rel="stylesheet" href="/signup.css">
     <link rel="stylesheet" href="/site-shell.css">
     <script defer src="/shared-nav.js"></script>
     <script defer src="/visitor-counter.js"></script>
@@ -857,6 +858,8 @@
         <a href="/stories" class="nav-link">Stories</a>
         <a href="/projects.html" class="nav-link">Projects</a>
         <a href="/tools" class="nav-link">Tools</a>
+        <a href="/book" class="nav-link">Book</a>
+        <a href="/newsletter" class="nav-link">Newsletter</a>
         <a href="/work-with-me" class="nav-link nav-cta">Work with me</a>
     </div>
     <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
@@ -953,6 +956,24 @@
         <a class="home-more" href="/stories">Read all stories →</a>
     </section>
 
+    <div class="signup-band">
+    <section class="signup" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading">The Luck Experiment</h2>
+        <p class="signup-subtitle">Building products. Finding customers. Making mistakes.</p>
+        <p>Every week, I share my real business experiments, what worked, what failed and what you can learn from them.</p>
+        <form class="signup-form" action="/api/subscribe" method="post">
+            <input type="hidden" name="list" value="newsletter">
+            <input type="hidden" name="source" value="homepage">
+            <input class="signup-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="sr-only" for="signup-email">Email address</label>
+            <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
+            <button class="offer-button signup-button" type="submit">Subscribe</button>
+            <p class="signup-status" role="status"></p>
+        </form>
+        <p class="signup-note">Free to read. Unsubscribe anytime. <a href="/legal#privacy">Privacy</a></p>
+    </section>
+    </div>
+
     <section class="ways" id="talk" aria-label="Ways to work with me">
         <a class="way way-mint" href="/consultation">
             <h2>Build something of your own with AI.</h2>
@@ -1025,6 +1046,17 @@
         <a class="home-more" href="/projects.html">Explore all projects →</a>
     </section>
 
+
+    <div class="book-teaser-wrap">
+        <a class="book-teaser" href="/book">
+            <img src="/images/book-cover.webp" alt="Cover of The Science of Getting Lucky" width="120" height="180" loading="lazy">
+            <div>
+                <h2>The Science of Getting Lucky</h2>
+                <p>My book in progress: what happens when you apply the scientific method to entrepreneurship and life itself.</p>
+                <span>About the book →</span>
+            </div>
+        </a>
+    </div>
 
     <section class="stack-section" hidden>
         <div class="section-header">
@@ -1109,7 +1141,7 @@
             </div>
             <section class="site-footer-column" aria-labelledby="footer-explore">
                 <h2 id="footer-explore">Explore</h2>
-                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/book">Book</a></li><li><a href="/newsletter">Newsletter</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
             </section>
             <section class="site-footer-column" aria-labelledby="footer-connect">
                 <h2 id="footer-connect">Connect</h2>
@@ -1146,6 +1178,7 @@
 
     </script>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/signup.js"></script>
     <script defer src="/site-events.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
