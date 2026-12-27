@@ -7,7 +7,7 @@
         ['home', 'Home', '/'], ['stories', 'Stories', '/stories'],
         ['work', 'Projects', '/projects.html'],
         ['tools', 'Tools', '/tools'],
-        ['book', 'Book', '/book'], ['newsletter', 'Newsletter', '/newsletter'],
+        ['book', 'Book', '/book'],
         ['offer', 'Work with me', '/work-with-me'], ['cv', 'CV', '/cv.html'],
     ];
 
