@@ -1,7 +1,7 @@
 (function (factory) {
     const shell = factory();
     if (typeof module === 'object' && module.exports) module.exports = shell;
-    else shell.mount(document);
+    else { shell.ownVisits(window); shell.mount(document); }
 })(function () {
     const pages = [
         ['home', 'Home', '/'], ['stories', 'Stories', '/stories'],
@@ -65,5 +65,28 @@
             else doc.body.insertAdjacentHTML('beforeend', footer());
         }
     }
-    return { header, footer, mount };
+    // Opening any page with ?notrack leaves this browser out of Vercel Analytics; ?track counts it again.
+    // This runs before Vercel's script, which reads the queued beforeSend and drops everything.
+    function ownVisits(win) {
+        const query = new URLSearchParams(win.location.search);
+        let off;
+        try {
+            if (query.has('notrack')) win.localStorage.setItem('notrack', '1');
+            if (query.has('track')) win.localStorage.removeItem('notrack');
+            off = win.localStorage.getItem('notrack') === '1';
+        } catch { return; } // Storage is blocked, so the choice cannot be kept.
+        if (off) {
+            win.va = win.va || function () { (win.vaq = win.vaq || []).push(arguments); };
+            win.va('beforeSend', () => null);
+        }
+        if (query.has('notrack') || query.has('track')) {
+            const note = win.document.createElement('p');
+            note.setAttribute('role', 'status');
+            note.textContent = off ? 'This browser is no longer counted in analytics.' : 'This browser is counted in analytics again.';
+            note.style.cssText = 'position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:1000;max-width:420px;margin:0 auto;padding:.85rem 1rem;border-radius:12px;background:#1a1714;color:#fffbf6;text-align:center;';
+            win.document.body.append(note);
+            win.setTimeout(() => note.remove(), 6000);
+        }
+    }
+    return { header, footer, mount, ownVisits };
 });
