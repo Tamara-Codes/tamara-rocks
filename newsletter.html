@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Luck Experiment | Tamara Martinović</title>
+    <meta name="description" content="Building products. Finding customers. Making mistakes. A newsletter about real business experiments, every week.">
+    <link rel="canonical" href="https://www.tamara.rocks/newsletter">
+    <meta property="og:title" content="The Luck Experiment">
+    <meta property="og:description" content="Building products. Finding customers. Making mistakes. A newsletter about real business experiments, every week.">
+    <meta property="og:url" content="https://www.tamara.rocks/newsletter">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.tamara.rocks/images/newsletter-share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Luck Experiment. Building products. Finding customers. Making mistakes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@codewithtamara">
+    <meta name="twitter:image" content="https://www.tamara.rocks/images/newsletter-share.jpg">
+    <meta name="twitter:image:alt" content="The Luck Experiment. Building products. Finding customers. Making mistakes.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/signup.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <script defer src="/shared-nav.js"></script>
+    <script defer src="/visitor-counter.js"></script>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <nav class="site-header" aria-label="Main navigation">
+    <a href="/" class="nav-name">Tamara Martinović, PhD</a>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/stories" class="nav-link">Stories</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/tools" class="nav-link">Tools</a>
+        <a href="/book" class="nav-link">Book</a>
+        <a href="/newsletter" class="nav-link active" aria-current="page">Newsletter</a>
+        <a href="/work-with-me" class="nav-link nav-cta">Work with me</a>
+    </div>
+    <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+</nav>
+
+    <main id="main-content" class="newsletter-page">
+        <h1 class="site-title">The Luck <em>Experiment</em></h1>
+    <section class="signup" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading" class="sr-only">Subscribe</h2>
+        <p class="signup-subtitle">Building products. Finding customers. Making mistakes.</p>
+        <p>Every week, I share my real business experiments, what worked, what failed and what you can learn from them.</p>
+        <form class="signup-form" action="/api/subscribe" method="post">
+            <input type="hidden" name="list" value="newsletter">
+            <input type="hidden" name="source" value="newsletter-page">
+            <input class="signup-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="sr-only" for="signup-email">Email address</label>
+            <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
+            <button class="offer-button signup-button" type="submit">Subscribe</button>
+            <p class="signup-status" role="status"></p>
+        </form>
+        <p class="signup-note">Free to read. Unsubscribe anytime. <a href="/legal#privacy">Privacy</a></p>
+    </section>
+        <section class="newsletter-archive" aria-labelledby="archive-heading">
+            <h2 id="archive-heading">Previous editions</h2>
+            <!-- List editions here, newest first, once they exist. -->
+            <p>No editions yet. The first one is on its way.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer" aria-label="Site footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
+                <p>AI engineering and software development.</p>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
+            </div>
+            <section class="site-footer-column" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explore</h2>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/book">Book</a></li><li><a href="/newsletter">Newsletter</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+            </section>
+            <section class="site-footer-column" aria-labelledby="footer-connect">
+                <h2 id="footer-connect">Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
+                    <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="site-footer-bottom">
+            <p>© 2025 Tamara Martinović</p>
+            <div class="site-footer-meta"><span>Based in Croatia</span><a class="site-footer-legal" href="/legal">Legal</a></div>
+        </div>
+    </div>
+</footer>
+
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/signup.js"></script>
+    <script defer src="/site-events.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
