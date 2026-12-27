@@ -25,6 +25,14 @@
       "destination": "/work-with-me.html"
     },
     {
+      "source": "/consultation",
+      "destination": "/consultation.html"
+    },
+    {
+      "source": "/for-business",
+      "destination": "/for-business.html"
+    },
+    {
       "source": "/work",
       "destination": "/projects.html"
     }

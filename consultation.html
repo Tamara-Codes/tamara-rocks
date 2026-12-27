@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1:1 consultation | Tamara</title>
+    <meta name="description" content="A 90-minute 1:1 strategy session for your idea or product, with a written action plan.">
+    <link rel="canonical" href="https://www.tamara.rocks/consultation">
+    <meta property="og:title" content="1:1 consultation | Tamara">
+    <meta property="og:description" content="A 90-minute 1:1 strategy session for your idea or product, with a written action plan.">
+    <meta property="og:url" content="https://www.tamara.rocks/consultation">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/stories.css">
+    <link rel="stylesheet" href="/offer.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <script defer src="/shared-nav.js"></script>
+    <script defer src="/visitor-counter.js"></script>
+    <script defer src="/contact-form.js"></script>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="site-header" aria-label="Main navigation">
+    <a href="/" class="nav-name">Tamara Martinović, PhD</a>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/stories" class="nav-link">Stories</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/tools" class="nav-link">Tools</a>
+        <a href="/work-with-me" class="nav-link nav-cta active" aria-current="true">Work with me</a>
+    </div>
+    <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+</nav>
+
+    <main id="main-content" class="offer">
+        <div class="offer-hero">
+            <h1 class="story-heading">Not sure what to do next with your idea or product?</h1>
+            <p class="offer-lead">In a 90-minute 1:1 session we work out what&rsquo;s holding you back, and you leave with a written action plan.</p>
+            <a class="offer-button" href="#enquiry" data-topic="session">Request a session →</a>
+            <p class="offer-alt">Need it built for your business? <a href="/for-business">See how I can help</a></p>
+        </div>
+
+        <section id="consultation" aria-labelledby="stuck-heading">
+            <h2 class="offer-title" id="stuck-heading">Where are you stuck?</h2>
+            <ul class="offer-grid offer-stuck">
+                <li><h3>I have an idea</h3><p>We&rsquo;ll explore your idea, validate the problem, identify potential customers and decide what to build.</p></li>
+                <li><h3>I&rsquo;ve built something with AI</h3><p>We&rsquo;ll review your application, discuss architecture, authentication, security, testing, deployment and what needs improvement before launch.</p></li>
+                <li><h3>Nobody&rsquo;s buying</h3><p>We&rsquo;ll examine your target audience, positioning, offer, pricing, marketing channels, lead generation and customer acquisition strategy.</p></li>
+            </ul>
+
+            <div class="offer-session">
+                <div>
+                    <h2>From Idea to Action</h2>
+                    <p>Personalized 1:1 strategy session</p>
+                    <ul>
+                        <li>90-minute private consultation</li>
+                        <li>Review of your product, idea or business challenges</li>
+                        <li>Personalized written action plan</li>
+                        <li>15-minute follow-up call</li>
+                    </ul>
+                    <p class="offer-price">€90</p>
+                    <a class="offer-button" href="#enquiry" data-topic="session">Request a session →</a>
+                </div>
+                <figure>
+                    <blockquote><p>&ldquo;The session was extremely useful Tamara so thanks again for your time and patience. It&rsquo;s the first time in the last two years that I had a conversation with someone who was on the same page. It felt like the beginnings of a community.&rdquo;</p></blockquote>
+                    <figcaption><b>Brad Barton</b>1:1 consultation</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="offer-title">How it works</h2>
+            <ol class="offer-grid offer-steps">
+                <li><h3>1. Before</h3><p>Tell me about your project and challenges so I can prepare.</p></li>
+                <li><h3>2. During</h3><p>We spend 90 minutes reviewing your situation, identifying problems and developing a practical strategy.</p></li>
+                <li><h3>3. After</h3><p>You get a written plan with prioritized recommendations, suggested tools and next steps, then a 15-minute follow-up call.</p></li>
+            </ol>
+        </section>
+
+        <!-- Free checklist. To publish it: add the file, set the link's href to it and remove "hidden" from this section. -->
+        <section class="offer-resource offer-section" id="checklist" aria-labelledby="checklist-heading" hidden>
+            <h2 id="checklist-heading">Not ready to book a consultation?</h2>
+            <p>Download the free AI Product Readiness Checklist and discover what your product might be missing before launch. It covers product validation, software architecture, authentication, security, databases, testing, deployment, monitoring, analytics, pricing and customer acquisition.</p>
+            <a class="offer-button" href="" download>Download the checklist</a>
+        </section>
+
+        <section class="offer-enquiry offer-section" id="enquiry" aria-labelledby="enquiry-heading">
+            <p>I&rsquo;ve built AI applications, sold digital products, developed software for businesses and started my own company at 40. I&rsquo;ve also built products absolutely nobody wanted.</p>
+            <p>I can help you avoid some of the mistakes I&rsquo;ve already made.</p>
+            <h2 id="enquiry-heading">Request a session</h2>
+            <form class="contact-form offer-form" action="/api/contact" method="POST">
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="topic" value="session">
+                <label for="session-name">Your name</label>
+                <input type="text" id="session-name" name="name" autocomplete="name" maxlength="100" required>
+                <label for="session-email">Your email</label>
+                <input type="email" id="session-email" name="email" autocomplete="email" maxlength="200" required>
+                <label for="session-message">What would you like help with?</label>
+                <textarea id="session-message" name="message" rows="5" maxlength="5000" placeholder="Tell me a little about yourself, your idea or what you&rsquo;re currently struggling with." required></textarea>
+                <button type="submit" class="form-submit offer-button">Send request →</button>
+                <p class="form-status" role="status"></p>
+            </form>
+            <p class="offer-note">I&rsquo;ll get back to you within 24 hours to arrange a time and send you the payment details.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer" aria-label="Site footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
+                <p>AI engineering and software development.</p>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
+            </div>
+            <section class="site-footer-column" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explore</h2>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+            </section>
+            <section class="site-footer-column" aria-labelledby="footer-connect">
+                <h2 id="footer-connect">Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
+                    <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="site-footer-bottom">
+            <p>© 2025 Tamara Martinović</p>
+            <div class="site-footer-meta"><span>Based in Croatia</span><a class="site-footer-legal" href="/legal">Legal</a></div>
+        </div>
+    </div>
+</footer>
+
+    <script defer src="/site-events.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

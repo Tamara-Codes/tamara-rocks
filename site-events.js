@@ -4,15 +4,20 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     function track(name, data) { window.va('event', { name: name, data: data }); }
 
+    // The button and where it sits are part of the event name, so the events list shows them.
     var buttons = [
-        ['.way-mint', 'Explore consultations'],
-        ['.way-lavender', 'Explore solutions'],
-        ['.offer-button[data-topic="session"]', 'Request a session'],
-        ['.offer-button[data-topic="project"]', 'Discuss your project']
+        ['.hero-route-secondary', 'Home: top Work with me button'],
+        ['.way-mint', 'Home: consultations card'],
+        ['.way-lavender', 'Home: business card'],
+        ['.offer-choice-session', 'Work with me: consultation card'],
+        ['.offer-choice-business', 'Work with me: business card'],
+        ['.offer-hero [data-topic="session"]', 'Consultation: top button'],
+        ['.offer-session [data-topic="session"]', 'Consultation: price block button'],
+        ['.offer-hero [data-topic="project"]', 'Business: top button']
     ];
     document.addEventListener('click', function (event) {
         buttons.forEach(function (button) {
-            if (event.target.closest(button[0])) track('Button click', { button: button[1] });
+            if (event.target.closest(button[0])) track('Click - ' + button[1]);
         });
         var link = event.target.closest('.client-service');
         if (link) track('Client link click', { client: link.parentElement.querySelector('.client-name').textContent });

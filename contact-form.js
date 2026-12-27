@@ -21,7 +21,7 @@
                     return response.json().then(function (body) { throw new Error(body.error); });
                 }
                 var topic = new FormData(form).get('topic');
-                if (window.va) window.va('event', { name: 'Enquiry sent', data: { topic: topic || 'general' } });
+                if (window.va) window.va('event', { name: 'Enquiry sent - ' + (topic || 'general') });
                 form.reset();
                 status.textContent = 'Thank you, your message is on its way. I’ll get back to you.';
             })
