@@ -2,9 +2,9 @@
 (function () {
     // Holds events until Vercel's script has loaded.
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    function track(name, data) { window.va('event', { name: name, data: data }); }
+    function track(name) { window.va('event', { name: name }); }
 
-    // The button and where it sits are part of the event name, so the events list shows them.
+    // Which button, client or story is part of the event name, so the events list shows it.
     var buttons = [
         ['.hero-route-secondary', 'Home: top Work with me button'],
         ['.way-mint', 'Home: consultations card'],
@@ -20,7 +20,7 @@
             if (event.target.closest(button[0])) track('Click - ' + button[1]);
         });
         var link = event.target.closest('.client-service');
-        if (link) track('Client link click', { client: link.parentElement.querySelector('.client-name').textContent });
+        if (link) track('Client link click - ' + link.parentElement.querySelector('.client-name').textContent);
     });
 
     // A story counts as read once its end has been on screen and the page has been open,
@@ -36,7 +36,7 @@
             if (document.visibilityState === 'visible') seconds += 1;
             if (reachedEnd && seconds >= 30) {
                 clearInterval(reading);
-                track('Story read', { story: location.pathname.split('/').pop().replace(/\.html$/, '') });
+                track('Story read - ' + location.pathname.split('/').pop().replace(/\.html$/, ''));
             }
         }, 1000);
     }
