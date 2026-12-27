@@ -47,6 +47,16 @@
   ],
   "redirects": [
     {
+      "source": "/book",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/book.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/about",
       "destination": "/stories/i-took-the-scenic-route-into-tech",
       "permanent": true
