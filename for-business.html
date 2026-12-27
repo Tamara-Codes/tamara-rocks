@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI and software for your business | Tamara</title>
+    <meta name="description" content="AI workflow automation, custom software and hands-on AI training for small businesses.">
+    <link rel="canonical" href="https://www.tamara.rocks/for-business">
+    <meta property="og:title" content="AI and software for your business | Tamara">
+    <meta property="og:description" content="AI workflow automation, custom software and hands-on AI training for small businesses.">
+    <meta property="og:url" content="https://www.tamara.rocks/for-business">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/stories.css">
+    <link rel="stylesheet" href="/offer.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <script defer src="/shared-nav.js"></script>
+    <script defer src="/visitor-counter.js"></script>
+    <script defer src="/contact-form.js"></script>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="site-header" aria-label="Main navigation">
+    <a href="/" class="nav-name">Tamara Martinović, PhD</a>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/stories" class="nav-link">Stories</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/tools" class="nav-link">Tools</a>
+        <a href="/work-with-me" class="nav-link nav-cta active" aria-current="true">Work with me</a>
+    </div>
+    <div class="nav-right"><div class="visitor-counter" aria-live="polite"><span class="visitor-counter-label">visitors</span><output class="visitor-counter-number" id="visitorCount" aria-label="Visitor count">••••••</output></div></div>
+</nav>
+
+    <main id="main-content" class="offer">
+        <div class="offer-hero">
+            <h1 class="story-heading">Put AI to work in your business.</h1>
+            <p class="offer-lead">I help small businesses save time and cut repetitive work, then build the solution into the tools they already use.</p>
+            <a class="offer-button" href="#enquiry" data-topic="project">Discuss your project →</a>
+            <p class="offer-alt">Building something of your own? <a href="/consultation">See the 1:1 session</a></p>
+        </div>
+
+        <section class="offer-section" aria-labelledby="help-heading">
+            <h2 class="offer-title" id="help-heading">What I can do for you</h2>
+            <ul class="offer-grid offer-cards-plain">
+                <li><h3>AI in your workflows</h3><ul><li>AI workflow automation</li><li>Custom AI assistants and agents</li><li>Document processing and data extraction</li></ul></li>
+                <li><h3>Software built for you</h3><ul><li>Custom software development</li><li>Integration with existing software and business tools</li></ul></li>
+                <li><h3>Training for your team</h3><ul><li>Hands-on AI training for your team</li></ul></li>
+            </ul>
+            <p class="offer-center">Project-based pricing.</p>
+        </section>
+
+        <section class="offer-section" aria-labelledby="work-heading">
+            <h2 class="offer-title" id="work-heading">Client work</h2>
+            <ul class="offer-grid offer-cards-plain">
+                <li><h3>Construction site diary</h3><p>A private web application that makes daily progress, photos and follow-ups easier to capture.</p><p><a class="offer-more-work" href="/ehi-babic.html">View project →</a></p></li>
+                <li><h3>Concept One</h3><p>A website and offer system that makes a broad construction service easier to understand and sell.</p><p><a class="offer-more-work" href="/concept-one.html">View project →</a></p></li>
+                <li><h3>Gu&scaron;t Beauty Boutique</h3><p>An interactive marketing calendar that gives customers a reason to return.</p><p><a class="offer-more-work" href="/advent-calendar.html">View project →</a></p></li>
+            </ul>
+            <p class="offer-center"><a class="offer-more-work" href="/projects.html">See all projects →</a></p>
+        </section>
+
+        <section class="offer-section" aria-labelledby="said-heading">
+            <h2 class="offer-title" id="said-heading">What clients say</h2>
+            <div class="offer-grid offer-pair">
+                <figure>
+                    <blockquote><p>&ldquo;Tamara is professional, accommodating and extremely flexible, always open to new ideas, suggestions and all those unplanned changes that simply happen along the way. [&hellip;] I would definitely recommend her to anyone looking for a reliable, creative and professional person to work with.&rdquo;</p></blockquote>
+                    <figcaption><b>Nikolina Kemenović</b>Gu&scaron;t Beauty Boutique</figcaption>
+                </figure>
+                <figure>
+                    <blockquote><p>&ldquo;We love WelcomeBook, and so do our guests. It was a pleasure working with Tamara, and I would happily recommend her product to others.&rdquo;</p></blockquote>
+                    <figcaption><b>Andreja Ho&scaron;njak</b>Apartmani Ho&scaron;njak</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="offer-enquiry offer-section" id="enquiry" aria-labelledby="enquiry-heading">
+            <h2 id="enquiry-heading">Tell me about your project</h2>
+            <form class="contact-form offer-form" action="/api/contact" method="POST">
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="topic" value="project">
+                <label for="session-name">Your name</label>
+                <input type="text" id="session-name" name="name" autocomplete="name" maxlength="100" required>
+                <label for="session-email">Your email</label>
+                <input type="email" id="session-email" name="email" autocomplete="email" maxlength="200" required>
+                <div class="offer-project-fields">
+                    <label for="project-company">Company <span>(optional)</span></label>
+                    <input type="text" id="project-company" name="company" maxlength="200">
+                </div>
+                <label for="session-message">What would you like help with?</label>
+                <textarea id="session-message" name="message" rows="5" maxlength="5000" placeholder="Tell me about your business and what takes up too much time." required></textarea>
+                <button type="submit" class="form-submit offer-button">Send request →</button>
+                <p class="form-status" role="status"></p>
+            </form>
+            <p class="offer-note">I&rsquo;ll get back to you within 24 hours to talk about your project.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer" aria-label="Site footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-name" href="/">Tamara Martinović<span>, PhD</span></a>
+                <p>AI engineering and software development.</p>
+                <a class="site-footer-email" href="mailto:codewithtamara@gmail.com">codewithtamara@gmail.com</a>
+            </div>
+            <section class="site-footer-column" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">Explore</h2>
+                <ul><li><a href="/">Home</a></li><li><a href="/stories">Stories</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/tools">Tools</a></li><li><a href="/work-with-me">Work with me</a></li><li><a href="/cv.html">CV</a></li></ul>
+            </section>
+            <section class="site-footer-column" aria-labelledby="footer-connect">
+                <h2 id="footer-connect">Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/tamaracodes/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://x.com/codewithtamara" target="_blank" rel="noopener">X / Twitter</a></li>
+                    <li><a href="https://github.com/Tamara-Codes" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="site-footer-bottom">
+            <p>© 2025 Tamara Martinović</p>
+            <div class="site-footer-meta"><span>Based in Croatia</span><a class="site-footer-legal" href="/legal">Legal</a></div>
+        </div>
+    </div>
+</footer>
+
+    <script defer src="/site-events.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

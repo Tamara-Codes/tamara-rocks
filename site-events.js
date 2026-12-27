@@ -6,7 +6,7 @@
 
     var buttons = [
         ['.way-mint', 'Explore consultations'],
-        ['.way-lavender', 'Explore solutions'],
+        ['.way-lavender', 'Explore solutions'], ['.offer-choice-session', 'Choose consultation'], ['.offer-choice-business', 'Choose business'],
         ['.offer-button[data-topic="session"]', 'Request a session'],
         ['.offer-button[data-topic="project"]', 'Discuss your project']
     ];
