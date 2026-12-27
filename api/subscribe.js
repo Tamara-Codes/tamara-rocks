@@ -2,11 +2,12 @@ const signups = require('./_signups.js');
 
 const SOURCE = /^(homepage|newsletter-page|book-page|article(:[a-z0-9-]{1,120})?)$/;
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+const EDITIONS = { ebook: 'e-book (€14.90)', paperback: 'paperback (€24.90 + shipping)' };
 const LIMIT = 5; // requests per visitor in ten minutes
 
 const MESSAGES = {
   newsletter: 'You’re subscribed. Welcome to The Luck Experiment.',
-  book: 'You’re on the book waitlist. I’ll email you when there’s news.'
+  book: 'Your copy is reserved. I’ll email you before the book launches.'
 };
 
 // The bot check is on once both keys are set.
@@ -46,6 +47,8 @@ module.exports = async function subscribe(req, res) {
 
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (email.length > 254 || !EMAIL.test(email)) return reply(400, 'Please check your email address.');
+  const edition = list === 'book' ? body.edition : null;
+  if (list === 'book' && !Object.hasOwn(EDITIONS, edition)) return reply(400, 'Please choose an edition.');
   const source = typeof body.source === 'string' && SOURCE.test(body.source) ? body.source : 'unknown';
 
   if (!signups.configured()) {
@@ -81,6 +84,8 @@ module.exports = async function subscribe(req, res) {
         status = 'active', source = EXCLUDED.source, subscribed_at = now(),
         consent_at = now(), unsubscribed_at = NULL, last_email_at = NULL
       WHERE email_signups.status <> 'active'`;
+    // Someone who has already reserved can change their mind about the edition.
+    if (edition) await sql`UPDATE email_signups SET edition = ${edition} WHERE list = ${list} AND email = ${email}`;
 
     // Claims the right to send the welcome email, so repeated or simultaneous submissions send nothing more.
     const [claim] = await sql`
@@ -91,7 +96,7 @@ module.exports = async function subscribe(req, res) {
 
     await signups.syncSegment(list, email, true);
     try {
-      await signups.sendEmail(emailFor(list, email, claim.id));
+      await signups.sendEmail(emailFor(list, email, claim.id, edition));
     } catch (error) {
       // The signup is saved, so only the next attempt's email is affected.
       console.error('Signup email failed:', error.message);
@@ -104,7 +109,7 @@ module.exports = async function subscribe(req, res) {
   }
 };
 
-function emailFor(list, email, id) {
+function emailFor(list, email, id, edition) {
   const unsubscribe = signups.link('unsubscribe', id);
   if (list === 'newsletter') {
     return {
@@ -115,7 +120,7 @@ function emailFor(list, email, id) {
   }
   return {
     to: email, unsubscribe,
-    subject: 'You’re on the waitlist for The Science of Getting Lucky',
-    text: `Hi,\n\nYou’re on the waitlist for my book, The Science of Getting Lucky. I’ll email you when there is news about it.\n\nThis does not subscribe you to my newsletter.\n\nTamara\n\nDidn’t sign up, or changed your mind? Leave the waitlist: ${unsubscribe}`
+    subject: 'Your copy of The Science of Getting Lucky is reserved',
+    text: `Hi,\n\nYou’ve reserved a copy of my book, The Science of Getting Lucky: ${EDITIONS[edition]}. No payment is needed now. Final pricing will be confirmed before launch, and I’ll email you then.\n\nThis does not subscribe you to my newsletter.\n\nTamara\n\nDidn’t sign up, or changed your mind? Cancel your reservation: ${unsubscribe}`
   };
 }

@@ -8,6 +8,12 @@
 .signup-form :focus-visible { outline: 3px solid #7b6bd6; outline-offset: 2px; }
 .signup-button { min-height: 48px; padding: .7rem 1.4rem; border: 0; border-radius: 12px; background: #1a1714; color: #fffbf6; font: inherit; font-weight: 700; cursor: pointer; }
 .signup-button:disabled { opacity: .6; cursor: wait; }
+.editions { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: .75rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+.edition { flex: 1 1 180px; display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border: 2px solid #1a17141f; border-radius: 14px; background: #fff; text-align: left; cursor: pointer; }
+.edition:has(input:checked) { border-color: #7b6bd6; background: #faf8ff; }
+.edition input { flex: none; width: 1.1rem; height: 1.1rem; accent-color: #7b6bd6; }
+.edition strong, .edition span span { display: block; }
+.edition span span { font-size: .9rem; color: #5a535f; }
 .signup-check { flex: 1 0 100%; display: flex; justify-content: center; }
 .signup-check:empty { display: none; }
 .signup-honey { position: absolute; left: -9999px; }

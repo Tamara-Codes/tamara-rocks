@@ -74,20 +74,29 @@ test('newsletter signup is active at once and gets a welcome email', async () =>
 });
 
 test('waitlist signup is kept separate', async () => {
-  answers = [...rate(), [], [{ id: ID }]];
-  await post({ list: 'book', email: 'a@b.co', source: 'book-page' });
+  answers = [...rate(), [], [], [{ id: ID }]];
+  await post({ list: 'book', email: 'a@b.co', source: 'book-page', edition: 'paperback' });
   assert.deepEqual(queries[2].values, ['book', 'a@b.co', 'book-page']);
+  assert.deepEqual(queries[3].values, ['paperback', 'book', 'a@b.co']);
+  assert.match(sent[0].body.text, /24\.90 \+ shipping/);
   assert.match(sent[0].body.text, /does not subscribe you to my newsletter/);
 });
 
+test('a reservation needs a known edition', async () => {
+  for (const edition of [undefined, 'hardback', '__proto__']) {
+    assert.equal((await post({ list: 'book', email: 'a@b.co', edition })).statusCode, 400);
+  }
+  assert.equal(queries.length + sent.length, 0);
+});
+
 test('a duplicate sends nothing', async () => {
-  answers = [...rate(), [], []];
-  assert.equal((await post({ list: 'book', email: 'a@b.co' })).statusCode, 200);
+  answers = [...rate(), [], [], []];
+  assert.equal((await post({ list: 'book', email: 'a@b.co', edition: 'ebook' })).statusCode, 200);
   assert.equal(sent.length, 0);
 });
 
 test('a posted HTML form is turned away', async () => {
-  const res = await post({ list: 'book', email: 'a@b.co' }, { 'content-type': 'application/x-www-form-urlencoded' });
+  const res = await post({ list: 'book', email: 'a@b.co', edition: 'ebook' }, { 'content-type': 'application/x-www-form-urlencoded' });
   assert.equal(res.statusCode, 415);
   assert.equal(queries.length + sent.length, 0);
 });
@@ -99,7 +108,7 @@ test('with Turnstile on, a signup needs a token Cloudflare accepts', async () =>
   await subscribe({ method: 'GET', headers: {} }, config);
   assert.deepEqual(config.body, { turnstile: 'site' });
 
-  const signup = { list: 'book', email: 'a@b.co' };
+  const signup = { list: 'book', email: 'a@b.co', edition: 'ebook' };
   assert.equal((await post(signup)).statusCode, 400);
   global.fetch = async () => new Response('{"success":false}');
   assert.equal((await post({ ...signup, 'cf-turnstile-response': 'bad' })).statusCode, 400);
@@ -112,7 +121,7 @@ test('with Turnstile on, a signup needs a token Cloudflare accepts', async () =>
 
 test('too many attempts are refused', async () => {
   answers = rate(6);
-  assert.equal((await post({ list: 'book', email: 'a@b.co' })).statusCode, 429);
+  assert.equal((await post({ list: 'book', email: 'a@b.co', edition: 'ebook' })).statusCode, 429);
   assert.equal(sent.length, 0);
 });
 
@@ -125,7 +134,7 @@ test('a failed welcome email keeps the signup and can be sent next time', async 
 
 test('missing configuration answers 503', async () => {
   delete process.env.RESEND_API_KEY;
-  assert.equal((await post({ list: 'book', email: 'a@b.co' })).statusCode, 503);
+  assert.equal((await post({ list: 'book', email: 'a@b.co', edition: 'ebook' })).statusCode, 503);
 });
 
 test('opening an email link changes nothing, pressing the button does', async () => {

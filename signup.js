@@ -86,7 +86,7 @@
                 .then(function (body) {
                     form.reset();
                     status.textContent = body.message;
-                    if (window.va) window.va('event', { name: (data.list === 'book' ? 'Book waitlist' : 'Newsletter signup') + ' - ' + data.source });
+                    if (window.va) window.va('event', { name: data.list === 'book' ? 'Book reservation - ' + data.edition : 'Newsletter signup - ' + data.source });
                 })
                 .catch(function (error) {
                     // Network and parsing errors carry browser wording, so replace them.

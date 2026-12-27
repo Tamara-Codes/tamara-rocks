@@ -1,8 +1,8 @@
 // The newsletter signup block. Story pages get it from build-stories.cjs.
-const form = ({ list, source, button }) => `<form class="signup-form" action="/api/subscribe" method="post">
+const form = ({ list, source, button, fields = '' }) => `<form class="signup-form" action="/api/subscribe" method="post">
             <input type="hidden" name="list" value="${list}">
             <input type="hidden" name="source" value="${source}">
-            <input class="signup-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="signup-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">${fields}
             <label class="sr-only" for="signup-email">Email address</label>
             <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
             <button class="offer-button signup-button" type="submit">${button}</button>

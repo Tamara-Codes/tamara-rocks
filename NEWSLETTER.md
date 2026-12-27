@@ -7,7 +7,7 @@ Bot protection: hidden field, JSON-only, 5 attempts per visitor per 10 minutes, 
 Turnstile is **off until both** `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set in Vercel. In Cloudflare, create a Turnstile widget (mode: Managed) for `tamara.rocks` and `www.tamara.rocks`, then copy its two keys and redeploy.
 
 ## Before deploying
-1. Run `migrations/20261227_email_signups.sql` on the production database.
+1. Run `migrations/20261227_email_signups.sql`, then `20261227_book_edition.sql`, on the production database.
 2. Vercel needs `DATABASE_URL` and `RESEND_API_KEY`. Keep `UNSUBSCRIBE_SECRET` unchanged, or old email links stop working.
 3. Optional: create two segments in Resend and set `RESEND_SEGMENT_ID` (newsletter) and `RESEND_BOOK_SEGMENT_ID` (waitlist). New signups are then added to them automatically.
 

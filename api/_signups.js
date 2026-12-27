@@ -7,7 +7,7 @@ const DEFAULT_FROM = 'tamara.rocks <contact@tamara.rocks>';
 const REPLY_TO = 'codewithtamara@gmail.com';
 const LISTS = {
   newsletter: { name: 'The Luck Experiment', segment: 'RESEND_SEGMENT_ID' },
-  book: { name: 'the book waitlist', segment: 'RESEND_BOOK_SEGMENT_ID' }
+  book: { name: 'book reservations', segment: 'RESEND_BOOK_SEGMENT_ID' }
 };
 
 const siteUrl = () => (process.env.SITE_URL || 'https://www.tamara.rocks').replace(/\/+$/, '');

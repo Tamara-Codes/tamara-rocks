@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Science of Getting Lucky | Tamara Martinović</title>
-    <meta name="description" content="A book in progress by Tamara Martinović, PhD, on applying the scientific method to entrepreneurship and life. Join the waitlist.">
+    <meta name="description" content="A book in progress by Tamara Martinović, PhD, on applying the scientific method to entrepreneurship and life. Reserve your copy.">
     <link rel="canonical" href="https://www.tamara.rocks/book">
     <meta property="og:title" content="The Science of Getting Lucky">
-    <meta property="og:description" content="A book in progress by Tamara Martinović, PhD, on applying the scientific method to entrepreneurship and life. Join the waitlist.">
+    <meta property="og:description" content="A book in progress by Tamara Martinović, PhD, on applying the scientific method to entrepreneurship and life. Reserve your copy.">
     <meta property="og:url" content="https://www.tamara.rocks/book">
     <meta property="og:type" content="book">
     <meta property="og:image" content="https://www.tamara.rocks/images/book-share.jpg">
@@ -59,7 +59,7 @@
                     <p>Part personal story, part practical approach to entrepreneurship.</p>
                 </div>
                 <!-- Paid pre-orders: put the button here once there is a publication date. -->
-                <a class="offer-button book-jump" href="#waitlist">Join the book waitlist</a>
+                <a class="offer-button book-jump" href="#reserve">Reserve your copy</a>
             </div>
         </section>
 
@@ -78,19 +78,25 @@
             <p><a class="offer-button" href="">Read it free</a></p>
         </section>
 
-        <section class="signup book-waitlist" id="waitlist" aria-labelledby="waitlist-heading">
-            <h2 id="waitlist-heading">Join the book waitlist</h2>
-            <p>I&rsquo;ll email you when there&rsquo;s news about the book.</p>
+        <section class="signup book-waitlist" id="reserve" aria-labelledby="reserve-heading">
+            <h2 id="reserve-heading">Reserve your copy</h2>
+            <p>Choose your preferred edition and be among the first to receive the book when it launches.</p>
             <form class="signup-form" action="/api/subscribe" method="post">
             <input type="hidden" name="list" value="book">
             <input type="hidden" name="source" value="book-page">
             <input class="signup-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <fieldset class="editions">
+                <legend class="sr-only">Preferred edition</legend>
+                <label class="edition"><input type="radio" name="edition" value="ebook" required><span><strong>E-book</strong><span>€14.90</span></span></label>
+                <label class="edition"><input type="radio" name="edition" value="paperback" required><span><strong>Paperback</strong><span>€24.90 + shipping</span></span></label>
+            </fieldset>
             <label class="sr-only" for="signup-email">Email address</label>
             <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
-            <button class="offer-button signup-button" type="submit">Join the waitlist</button>
+            <button class="offer-button signup-button" type="submit">Reserve my copy</button>
             <p class="signup-status" role="status"></p>
         </form>
-            <p class="signup-note">Only news about the book. This doesn&rsquo;t subscribe you to the newsletter. <a href="/legal#privacy">Privacy</a></p>
+            <p class="signup-note">No payment required. Final pricing will be confirmed before launch.</p>
+            <p class="signup-note">Only emails about the book. This doesn&rsquo;t subscribe you to the newsletter. <a href="/legal#privacy">Privacy</a></p>
         </section>
     </main>
 
