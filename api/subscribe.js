@@ -2,7 +2,7 @@ const signups = require('./_signups.js');
 
 const SOURCE = /^(homepage|newsletter-page|book-page|article(:[a-z0-9-]{1,120})?)$/;
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
-const EDITIONS = { ebook: 'e-book (€14.90)', paperback: 'paperback (€24.90 + shipping)' };
+const EDITIONS = { ebook: 'e-book (€7.90)', paperback: 'paperback (€14.90 + shipping)' };
 const LIMIT = 5; // requests per visitor in ten minutes
 
 const MESSAGES = {
