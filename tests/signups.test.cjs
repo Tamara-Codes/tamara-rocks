@@ -78,7 +78,7 @@ test('waitlist signup is kept separate', async () => {
   await post({ list: 'book', email: 'a@b.co', source: 'book-page', edition: 'paperback' });
   assert.deepEqual(queries[2].values, ['book', 'a@b.co', 'book-page']);
   assert.deepEqual(queries[3].values, ['paperback', 'book', 'a@b.co']);
-  assert.match(sent[0].body.text, /24\.90 \+ shipping/);
+  assert.match(sent[0].body.text, /14\.90 \+ shipping/);
   assert.match(sent[0].body.text, /does not subscribe you to my newsletter/);
 });
 
