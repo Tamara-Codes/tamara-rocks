@@ -2,6 +2,7 @@
 
 Signups are stored in Neon, table `email_signups` (`list` is `newsletter` or `book`).
 People join as soon as they submit the form, and get one welcome email with an unsubscribe link.
+New and reactivated registrations also send one owner notification to `codewithtamara@gmail.com`, with the signup email, list, source and book edition (if applicable). Duplicate active registrations do not notify the owner. Notification failures are logged and do not block signup or the subscriber's welcome email.
 Bot protection: hidden field, JSON-only, 5 attempts per visitor per 10 minutes, one email per address per 10 minutes, and Cloudflare Turnstile.
 
 Turnstile is **off until both** `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set in Vercel. In Cloudflare, create a Turnstile widget (mode: Managed) for `tamara.rocks` and `www.tamara.rocks`, then copy its two keys and redeploy.
