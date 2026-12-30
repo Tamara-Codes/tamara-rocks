@@ -77,15 +77,30 @@ module.exports = async function subscribe(req, res) {
     }
 
     // One row per list and address. Only someone who is not on the list is reset.
-    await sql`
+    const [newSignup] = await sql`
       INSERT INTO email_signups (list, email, status, source, subscribed_at)
       VALUES (${list}, ${email}, 'active', ${source}, now())
       ON CONFLICT (list, email) DO UPDATE SET
         status = 'active', source = EXCLUDED.source, subscribed_at = now(),
         consent_at = now(), unsubscribed_at = NULL, last_email_at = NULL
-      WHERE email_signups.status <> 'active'`;
+      WHERE email_signups.status <> 'active'
+      RETURNING id`;
     // Someone who has already reserved can change their mind about the edition.
     if (edition) await sql`UPDATE email_signups SET edition = ${edition} WHERE list = ${list} AND email = ${email}`;
+
+    // Only a new or reactivated registration triggers an owner alert. A retry of
+    // the welcome email must not send another owner alert.
+    if (newSignup) {
+      try {
+        await signups.sendEmail({
+          to: 'codewithtamara@gmail.com',
+          subject: list === 'book' ? 'New book reservation' : 'New newsletter subscriber',
+          text: `Email: ${email}\nList: ${list}\nSource: ${source}${edition ? `\nEdition: ${edition}` : ''}`
+        });
+      } catch (error) {
+        console.error('Signup owner notification failed:', error.message);
+      }
+    }
 
     // Claims the right to send the welcome email, so repeated or simultaneous submissions send nothing more.
     const [claim] = await sql`
