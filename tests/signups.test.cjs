@@ -63,23 +63,32 @@ test('a filled hidden field is accepted and ignored', async () => {
 });
 
 test('newsletter signup is active at once and gets a welcome email', async () => {
-  answers = [...rate(), [], [{ id: ID }]];
+  answers = [...rate(), [{ id: ID }], [{ id: ID }]];
   const res = await post({ list: 'newsletter', email: ' A@B.co ', source: 'homepage' });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(queries[2].values, ['newsletter', 'a@b.co', 'homepage']);
   assert.match(queries[2].text, /'active'/);
-  assert.equal(sent.length, 1);
-  assert.doesNotMatch(sent[0].body.text, /action=confirm/);
-  assert.match(sent[0].body.headers['List-Unsubscribe'], /action=unsubscribe/);
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0].body.to, 'codewithtamara@gmail.com');
+  assert.equal(sent[0].body.subject, 'New newsletter subscriber');
+  assert.match(sent[0].body.text, /a@b\.co/);
+  assert.equal(sent[0].body.headers, undefined);
+  assert.equal(sent[1].body.to, 'a@b.co');
+  assert.doesNotMatch(sent[1].body.text, /action=confirm/);
+  assert.match(sent[1].body.headers['List-Unsubscribe'], /action=unsubscribe/);
 });
 
 test('waitlist signup is kept separate', async () => {
-  answers = [...rate(), [], [], [{ id: ID }]];
+  answers = [...rate(), [{ id: ID }], [], [{ id: ID }]];
   await post({ list: 'book', email: 'a@b.co', source: 'book-page', edition: 'paperback' });
   assert.deepEqual(queries[2].values, ['book', 'a@b.co', 'book-page']);
   assert.deepEqual(queries[3].values, ['paperback', 'book', 'a@b.co']);
-  assert.match(sent[0].body.text, /14\.90 \+ shipping/);
-  assert.match(sent[0].body.text, /does not subscribe you to my newsletter/);
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0].body.to, 'codewithtamara@gmail.com');
+  assert.equal(sent[0].body.subject, 'New book reservation');
+  assert.match(sent[0].body.text, /Edition: paperback/);
+  assert.match(sent[1].body.text, /14\.90 \+ shipping/);
+  assert.match(sent[1].body.text, /does not subscribe you to my newsletter/);
 });
 
 test('a reservation needs a known edition', async () => {
@@ -130,6 +139,24 @@ test('a failed welcome email keeps the signup and can be sent next time', async 
   global.fetch = async () => new Response('down', { status: 500 });
   assert.equal((await post({ list: 'newsletter', email: 'a@b.co' })).statusCode, 200);
   assert.match(queries.at(-1).text, /last_email_at = NULL/);
+});
+
+test('a failed owner notification does not prevent the welcome email', async () => {
+  answers = [...rate(), [{ id: ID }], [{ id: ID }]];
+  global.fetch = async (url, options) => {
+    const body = JSON.parse(options.body);
+    sent.push(body);
+    return body.to === 'codewithtamara@gmail.com' ? new Response('down', { status: 500 }) : new Response('{}');
+  };
+  assert.equal((await post({ list: 'newsletter', email: 'a@b.co' })).statusCode, 200);
+  assert.deepEqual(sent.map(email => email.to), ['codewithtamara@gmail.com', 'a@b.co']);
+});
+
+test('retrying a previously failed welcome email does not alert the owner again', async () => {
+  answers = [...rate(), [], [{ id: ID }]];
+  assert.equal((await post({ list: 'newsletter', email: 'a@b.co' })).statusCode, 200);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].body.to, 'a@b.co');
 });
 
 test('missing configuration answers 503', async () => {
