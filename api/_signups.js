@@ -41,7 +41,7 @@ const sendEmail = ({ to, subject, text, unsubscribe }) => resend('POST', '/email
   reply_to: REPLY_TO,
   subject,
   text,
-  headers: { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
+  ...(unsubscribe ? { headers: { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {})
 });
 
 // Keeps the list's Resend segment in step, so editions can be sent from Resend by hand.
