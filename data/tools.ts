@@ -79,6 +79,7 @@ export const tools: Tool[] = [
     },
     {
         name: 'Cal.com', category: 'business', logo: simpleIcon('caldotcom'), url: 'https://cal.com/',
+        affiliateUrl: 'https://refer.cal.com/tamara-codes-nca5',
         description: 'Lets people book a time with me without the back-and-forth.',
         confirmed: false,
     },
@@ -94,6 +95,7 @@ export const tools: Tool[] = [
     },
     {
         name: 'treg', category: 'leads', logo: 'https://treg.to/favicon.svg', url: 'https://treg.to/',
+        affiliateUrl: 'https://go.treg.to/tamara-codes',
         description: 'How I find potential customers. It’s one API that connects my agent to all kinds of tools and supercharges it.',
     },
     {
@@ -138,5 +140,23 @@ export const tools: Tool[] = [
         name: 'ElevenLabs', category: 'content', logo: simpleIcon('elevenlabs'), url: 'https://elevenlabs.io/',
         description: 'Gives my projects a voice.',
         confirmed: false,
+    },
+    {
+        name: 'Granola', category: 'business',
+        logo: 'https://dubassets.com/programs/prog_1JQ9QE81X45KKEPGV1VQFPRQ4/logo_mc3WfOp',
+        url: 'https://www.granola.ai/', affiliateUrl: 'https://go.granola.ai/tamara-codes',
+        description: 'Turns meeting conversations and notes into clear summaries and action items.',
+    },
+    {
+        name: 'Firecrawl', category: 'ai',
+        logo: 'https://dubassets.com/programs/prog_1JRBWN6W45CGRX8M9K8RX122P/logo_TwFsocn',
+        url: 'https://www.firecrawl.dev/', affiliateUrl: 'https://firecrawl.link/tamara-codes',
+        description: 'Turns websites into clean data for AI agents and apps.',
+    },
+    {
+        name: 'Zernio', category: 'content',
+        logo: 'https://dubassets.com/programs/prog_1KQS5PPESGEBW3S5NVNBG1TDQ/logo_GSEzIc0',
+        url: 'https://zernio.com/', affiliateUrl: 'https://zernio.link/tamara-codes',
+        description: 'One API for publishing and scheduling posts across social platforms.',
     },
 ];
