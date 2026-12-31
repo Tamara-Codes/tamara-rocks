@@ -14,21 +14,23 @@ for (const tool of tools) {
     const fail = (why) => { throw new Error(`data/tools.ts, ${tool.name}: ${why}`); };
     if (!categories.some((c) => c.id === tool.category)) fail(`unknown category "${tool.category}"`);
     for (const key of ['name', 'logo', 'description', 'url']) if (!tool[key]) fail(`"${key}" is empty`);
-    for (const key of ['url', 'affiliateUrl']) {
+    for (const key of ['url', 'affiliateUrl', 'referralUrl']) {
         if (tool[key] !== undefined && !/^https:\/\/\S+$/.test(tool[key])) fail(`"${key}" must be an https:// address`);
     }
 }
 
 function card(tool) {
     const affiliate = Boolean(tool.affiliateUrl);
+    const referral = Boolean(tool.referralUrl);
     const lines = [
         `<li class="tool">`,
         `    <img class="tool-logo" src="${esc(tool.logo)}" alt="" width="28" height="28" loading="lazy">`,
         `    <div>`,
-        `        <h3><a href="${esc(tool.affiliateUrl || tool.url)}" target="_blank" rel="${affiliate ? 'sponsored ' : ''}noopener" translate="no">${esc(tool.name)} <span aria-hidden="true">↗</span></a></h3>`,
+        `        <h3><a href="${esc(tool.affiliateUrl || tool.referralUrl || tool.url)}" target="_blank" rel="${affiliate || referral ? 'sponsored ' : ''}noopener" translate="no">${esc(tool.name)} <span aria-hidden="true">↗</span></a></h3>`,
         `        <p>${esc(tool.description)}</p>`,
     ];
     if (affiliate) lines.push(`        <p class="tool-note">Affiliate link</p>`);
+    else if (referral) lines.push(`        <p class="tool-note">Referral link</p>`);
     if (tool.discount) {
         lines.push(`        <p class="tool-note"><span>Discount code</span> <code translate="no">${esc(tool.discount.code)}</code></p>`);
         if (tool.discount.note) lines.push(`        <p class="tool-note">${esc(tool.discount.note)}</p>`);
@@ -50,9 +52,9 @@ const list = categories.flatMap((category) => {
     ];
 });
 
-// Shown only once at least one tool has an affiliate link.
-const disclosure = tools.some((tool) => tool.affiliateUrl)
-    ? ['<p class="tools-disclosure"><strong>Affiliate disclosure:</strong> <span>links marked “Affiliate link” may earn me a commission at no extra cost to you.</span></p>']
+// Shown once at least one tool has an affiliate or referral link.
+const disclosure = tools.some((tool) => tool.affiliateUrl || tool.referralUrl)
+    ? ['<p class="tools-disclosure"><strong>Affiliate disclosure:</strong> <span>links marked “Affiliate link” or “Referral link” may earn me a commission or account credit at no extra cost to you.</span></p>']
     : [];
 
 function fill(html, name, lines) {

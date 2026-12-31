@@ -1,6 +1,7 @@
 // The tools listed on /tools. Edit this file, then run `npm run tools`.
 //
 // - Affiliate link: set `affiliateUrl`. It replaces `url` on the page and the card is labelled.
+// - Referral link for account credits: set `referralUrl`. The card is labelled separately.
 // - Discount code:  set `discount: { code: 'ABC', note: 'What it gives' }`.
 // - `confirmed: false` marks a description Tamara has not checked yet. Fix the wording if
 //   needed, then delete the line. The build lists the ones still waiting.
@@ -17,6 +18,7 @@ export type Tool = {
     description: string;
     url: `https://${string}`;
     affiliateUrl?: `https://${string}`;
+    referralUrl?: `https://${string}`;
     discount?: { code: string; note?: string };
     confirmed?: boolean;
 };
@@ -133,6 +135,7 @@ export const tools: Tool[] = [
     },
     {
         name: 'Wispr Flow', category: 'business', logo: 'https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/68d27d1a8a10f417b5644527_flow-wc-v2.png', url: 'https://wisprflow.ai/',
+        referralUrl: 'https://wisprflow.ai/r?TAMARA688',
         description: 'Lets me talk instead of type.',
         confirmed: false,
     },
